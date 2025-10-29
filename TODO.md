@@ -1,0 +1,432 @@
+# LangGraph K8s Troubleshooting Agent - TODO List
+
+**Last Updated**: 2025-10-29
+**Based On**: ACTION_PLAN.md comprehensive review findings
+
+---
+
+## ✅ Completed (2025-10-29)
+
+- [x] Remove curriculum development artifacts from repository
+- [x] Add `langgraph-cli[inmem]` to dependencies (pyproject.toml and requirements.txt)
+- [x] Move `langsmith` to main dependencies (required from Section 60)
+- [x] Fix pyproject.toml and requirements.txt inconsistencies
+- [x] Remove `langgraph-studio` from requirements.txt (causes pydantic conflict)
+- [x] Add tiktoken to main dependencies
+- [x] Verify all 80 tests passing
+- [x] Create comprehensive ACTION_PLAN.md
+
+---
+
+## 🔴 Priority 1: CRITICAL (Do This Week - 4-5 hours)
+
+### 1.1 Create Automated Setup Verification Script
+**Time Estimate**: 1 hour
+**Impact**: HIGH - Students can't easily verify their environment
+
+- [ ] Create `/scripts/` directory
+- [ ] Create `/scripts/verify_setup.py` with:
+  - [ ] Python version check (3.10+)
+  - [ ] Verify all imports (langgraph, langchain, tavily, etc.)
+  - [ ] Check for langgraph CLI (`langgraph --version`)
+  - [ ] Validate .env file exists
+  - [ ] Check API keys are configured (OpenAI, Tavily)
+  - [ ] Check optional LangSmith key (warn if missing)
+  - [ ] Provide clear success/failure messages
+  - [ ] Exit with appropriate status codes
+- [ ] Update Section 10 README to reference verification script
+- [ ] Update main README to include verification step
+- [ ] Test verification script on fresh environment
+
+**Files to Create**:
+- `scripts/verify_setup.py`
+
+**Files to Update**:
+- `section_10/README.md` (add verification step)
+- `README.md` (add to quick start)
+
+---
+
+### 1.2 Create Testing Guide
+**Time Estimate**: 1 hour
+**Impact**: HIGH - Students don't know how to run tests
+
+- [ ] Create `/tests/README.md` with:
+  - [ ] Overview of test structure (80 tests, 7 sections)
+  - [ ] How to run all tests: `uv run python -m pytest tests/ -v`
+  - [ ] How to run specific section: `uv run python -m pytest tests/test_section_20.py -v`
+  - [ ] How to run single test
+  - [ ] Test success criteria (all tests should pass)
+  - [ ] Common test failures and solutions
+  - [ ] How to interpret test output
+  - [ ] Testing best practices for students
+- [ ] Add testing instructions to each section README (Sections 20-80)
+  - [ ] Section 20 README - add testing section
+  - [ ] Section 30 README - add testing section
+  - [ ] Section 40 README - add testing section
+  - [ ] Section 50 README - add testing section
+  - [ ] Section 60 README - add testing section
+  - [ ] Section 70 README - add testing section
+  - [ ] Section 80 README - add testing section
+
+**Files to Create**:
+- `tests/README.md`
+
+**Files to Update**:
+- All section READMEs (20-80)
+
+---
+
+### 1.3 Expand Section 30 README
+**Time Estimate**: 2-3 hours
+**Impact**: HIGH - Content inconsistency affects learning experience
+**Current**: 344 lines | **Target**: ~520 lines (add ~176 lines)
+
+- [ ] Add **Routing Deep Dive** section (~100 lines):
+  - [ ] Keyword-based routing strategies
+  - [ ] LLM-based routing vs rule-based
+  - [ ] When to use each approach
+  - [ ] Routing decision visualization
+  - [ ] Debugging routing choices
+- [ ] Add **Tool Integration Patterns** section (~80 lines):
+  - [ ] When to use external tools vs hardcoded logic
+  - [ ] Tool selection criteria (Tavily vs alternatives)
+  - [ ] Tool error handling patterns
+  - [ ] Tool rate limiting considerations
+- [ ] Add **Debugging Routing Decisions** section (~60 lines):
+  - [ ] How to debug why routing chose a path
+  - [ ] Using Studio to inspect routing
+  - [ ] Common routing mistakes
+  - [ ] Testing routing logic
+- [ ] Add **Performance Considerations** section (~40 lines):
+  - [ ] Tool call overhead
+  - [ ] API rate limits
+  - [ ] Caching strategies
+  - [ ] Cost optimization
+- [ ] Add **Exercise: Custom Routing** (~60 lines):
+  - [ ] Build custom routing logic
+  - [ ] Test different routing strategies
+  - [ ] Compare performance
+
+**Files to Update**:
+- `section_30/README.md` (expand from 344 to ~520 lines)
+
+---
+
+## 🟡 Priority 2: IMPORTANT (Do Soon - 6-8 hours)
+
+### 2.1 Add "Start Here" Section to Main README
+**Time Estimate**: 30 minutes
+**Impact**: MEDIUM-HIGH - First-time students need clear entry point
+
+- [ ] Add section after "🚀 Quick Start" in main README with:
+  - [ ] "First Time Here?" heading with emoji
+  - [ ] Three-step path for new students (Overview → Section 10 → Section 20)
+  - [ ] Path for returning students
+  - [ ] Path for instructors
+  - [ ] Clear visual formatting with checkboxes
+- [ ] Test navigation flow as new user
+
+**Files to Update**:
+- `README.md`
+
+---
+
+### 2.2 Standardize Terminology
+**Time Estimate**: 2 hours
+**Impact**: MEDIUM - Inconsistent terminology confuses students
+
+- [ ] Add terminology guide to Section 10 README:
+  - [ ] LangGraph Studio / Studio convention
+  - [ ] LangSmith definition
+  - [ ] Checkpointer definition
+  - [ ] HITL definition
+  - [ ] StateGraph terminology
+  - [ ] Node/Edge definitions
+- [ ] Audit all sections for terminology consistency:
+  - [ ] Section 10 README
+  - [ ] Section 20 README
+  - [ ] Section 30 README
+  - [ ] Section 40 README (heavy Studio usage)
+  - [ ] Section 50 README
+  - [ ] Section 60 README (heavy LangSmith usage)
+  - [ ] Section 70 README
+  - [ ] Section 80 README
+  - [ ] Main README
+  - [ ] All docs/ files
+- [ ] Create find/replace list for common inconsistencies
+- [ ] Update CONTRIBUTING.md with terminology guidelines
+
+**Files to Update**:
+- `section_10/README.md` (add terminology guide)
+- All section READMEs (consistency check)
+- `CONTRIBUTING.md` (add guidelines)
+
+---
+
+### 2.3 Add GitHub Templates
+**Time Estimate**: 1-2 hours
+**Impact**: MEDIUM - Improves contribution process
+
+- [ ] Create `.github/` directory structure
+- [ ] Create bug report template:
+  - [ ] `.github/ISSUE_TEMPLATE/bug_report.md`
+  - [ ] Include section number field
+  - [ ] Include Python version field
+  - [ ] Include steps to reproduce
+  - [ ] Include expected vs actual behavior
+- [ ] Create feature request template:
+  - [ ] `.github/ISSUE_TEMPLATE/feature_request.md`
+  - [ ] Include use case description
+  - [ ] Include proposed solution
+- [ ] Create PR template:
+  - [ ] `.github/PULL_REQUEST_TEMPLATE.md`
+  - [ ] Include checklist (tests pass, docs updated)
+  - [ ] Include description of changes
+  - [ ] Include related issue reference
+- [ ] Create Code of Conduct:
+  - [ ] `.github/CODE_OF_CONDUCT.md`
+  - [ ] Use Contributor Covenant template
+  - [ ] Customize for educational context
+
+**Files to Create**:
+- `.github/ISSUE_TEMPLATE/bug_report.md`
+- `.github/ISSUE_TEMPLATE/feature_request.md`
+- `.github/PULL_REQUEST_TEMPLATE.md`
+- `.github/CODE_OF_CONDUCT.md`
+
+---
+
+### 2.4 Add Cross-References Between Sections
+**Time Estimate**: 2-3 hours
+**Impact**: MEDIUM - Improves navigation and learning
+
+- [ ] Create concept reference map in Section 10:
+  - [ ] State Reducers → Section 40
+  - [ ] Checkpointing → Section 60
+  - [ ] Streaming → Section 50
+  - [ ] Interrupts → Section 70
+  - [ ] LangGraph Studio → Section 40
+  - [ ] LangSmith → Section 60
+- [ ] Add inline cross-references throughout sections:
+  - [ ] Section 30: Reference Section 20 concepts
+  - [ ] Section 40: Reference state from Section 20
+  - [ ] Section 50: Reference reducers from Section 40
+  - [ ] Section 60: Reference memory from Section 50
+  - [ ] Section 70: Reference checkpointing from Section 60
+  - [ ] Section 80: Reference all previous sections
+- [ ] Update "Prerequisites" sections with specific references
+- [ ] Add "Building On" sections showing what concepts from previous sections are used
+
+**Files to Update**:
+- `section_10/README.md` (add reference map)
+- All section READMEs (add cross-references)
+
+---
+
+## 🟢 Priority 3: NICE TO HAVE (Do This Month - 12-15 hours)
+
+### 3.1 Rebalance Section 50 Content
+**Time Estimate**: 3-4 hours
+**Impact**: MEDIUM - Improves section focus
+
+- [ ] Analyze current Section 50 structure (memory: 302 lines, streaming: 465 lines)
+- [ ] Keep core streaming concepts in Section 50
+- [ ] Move advanced streaming patterns to Section 80:
+  - [ ] FastAPI streaming example
+  - [ ] Rich CLI output example
+  - [ ] Production streaming patterns
+- [ ] Add clearer subsection headers in Section 50:
+  - [ ] Part 1: Memory & Context (target: 350 lines)
+  - [ ] Part 2: Streaming for UX (target: 300 lines)
+- [ ] Update Section 80 with advanced streaming content
+- [ ] Test both sections for clarity
+
+**Files to Update**:
+- `section_50/README.md` (rebalance content)
+- `section_80/README.md` (add advanced streaming)
+
+---
+
+### 3.2 Add Visual Curriculum Flow Diagram
+**Time Estimate**: 1-2 hours
+**Impact**: LOW-MEDIUM - Helps students visualize journey
+
+- [ ] Create ASCII or Mermaid flowchart showing progression
+- [ ] Include in main README
+- [ ] Include in Section 10 README
+- [ ] Show: Setup → Foundation → Tools → Debugging → Memory → Production → HITL → Mastery
+- [ ] Add version numbers (v0.1 → v1.0)
+- [ ] Show observability integration points
+
+**Files to Update**:
+- `README.md` (add diagram)
+- `section_10/README.md` (add diagram)
+
+---
+
+### 3.3 Add Section Progress Indicators
+**Time Estimate**: 2 hours
+**Impact**: LOW-MEDIUM - Helps students track progress
+
+- [ ] Add "📍 Your Learning Journey" to each section:
+  - [ ] Section 20 README
+  - [ ] Section 30 README
+  - [ ] Section 40 README
+  - [ ] Section 50 README
+  - [ ] Section 60 README
+  - [ ] Section 70 README
+  - [ ] Section 80 README
+- [ ] Show completed sections with ✅
+- [ ] Show current section with 👉
+- [ ] Show upcoming sections with ⏭️
+- [ ] Keep consistent format across all sections
+
+**Files to Update**:
+- All section READMEs (20-80)
+
+---
+
+### 3.4 Create Common Patterns Documentation
+**Time Estimate**: 2 hours
+**Impact**: LOW-MEDIUM - Helps students understand patterns
+
+- [ ] Create `/docs/common-patterns.md` with:
+  - [ ] StateGraph pattern (used in all sections)
+  - [ ] State management patterns
+  - [ ] Node function patterns
+  - [ ] Error handling patterns
+  - [ ] Testing patterns
+  - [ ] Type hint patterns
+  - [ ] Reducer patterns
+- [ ] Include code examples for each pattern
+- [ ] Reference from Section 10 README
+
+**Files to Create**:
+- `docs/common-patterns.md`
+
+**Files to Update**:
+- `section_10/README.md` (add reference)
+
+---
+
+### 3.5 Add Git Workflow Guide
+**Time Estimate**: 1 hour
+**Impact**: LOW-MEDIUM - Helps students use git effectively
+
+- [ ] Create `/docs/git-workflow.md` with:
+  - [ ] How to use section branches
+  - [ ] Branch naming convention explanation
+  - [ ] How to check out starter code: `git checkout section-20-start`
+  - [ ] How to compare with solution: `git diff section-20-complete`
+  - [ ] When to commit during learning
+  - [ ] How to reset if needed
+- [ ] Reference from main README
+
+**Files to Create**:
+- `docs/git-workflow.md`
+
+**Files to Update**:
+- `README.md` (add reference)
+
+---
+
+### 3.6 Add FAQ.md
+**Time Estimate**: 2 hours
+**Impact**: LOW - Helpful reference
+
+- [ ] Create `/docs/FAQ.md` with:
+  - [ ] Common questions from Section 10
+  - [ ] Installation issues
+  - [ ] API key problems
+  - [ ] Common errors and solutions
+  - [ ] Performance questions
+  - [ ] Cost questions
+  - [ ] When to use which tool (Studio vs LangSmith)
+- [ ] Organize by category
+- [ ] Reference from main README
+
+**Files to Create**:
+- `docs/FAQ.md`
+
+**Files to Update**:
+- `README.md` (add reference)
+
+---
+
+### 3.7 Add GitHub Actions CI/CD
+**Time Estimate**: 1-2 hours
+**Impact**: LOW - Automated quality checks
+
+- [ ] Create `.github/workflows/test.yml` with:
+  - [ ] Run tests on push and pull request
+  - [ ] Test on Python 3.10, 3.11, 3.12, 3.13
+  - [ ] Use uv for fast dependency installation
+  - [ ] Cache dependencies
+  - [ ] Run linting (flake8)
+  - [ ] Run type checking (mypy) - optional
+- [ ] Add badge to main README
+- [ ] Configure secrets for API keys (optional, for integration tests)
+
+**Files to Create**:
+- `.github/workflows/test.yml`
+
+**Files to Update**:
+- `README.md` (add CI badge)
+
+---
+
+## 🎯 Quick Wins (30 minutes total)
+
+These are small improvements with high value:
+
+- [ ] Add CHANGELOG.md for version tracking (10 min)
+- [ ] Decide on examples/ directory: populate or remove (5 min)
+- [ ] Update .python-version to 3.10 or clarify in docs why it's 3.13 (5 min)
+- [ ] Add note about generated files to .gitignore (5 min)
+- [ ] Add observability decision tree to Section 80 (from review) (5 min)
+
+---
+
+## 📊 Progress Tracking
+
+**Overall Progress**: 8 of 40 items completed (20%)
+
+### By Priority:
+- **Priority 1 (Critical)**: 0 of 3 main tasks started
+- **Priority 2 (Important)**: 0 of 4 main tasks started
+- **Priority 3 (Nice to Have)**: 0 of 7 main tasks started
+- **Quick Wins**: 0 of 5 started
+
+### Time Estimates:
+- **Completed**: ~8 hours (setup, reviews, critical fixes)
+- **Remaining**:
+  - Priority 1: 4-5 hours
+  - Priority 2: 6-8 hours
+  - Priority 3: 12-15 hours
+  - Quick Wins: 0.5 hours
+  - **Total Remaining**: 23-29 hours
+
+---
+
+## 🔄 Update Log
+
+**2025-10-29**: Initial TODO created based on ACTION_PLAN.md
+- Three comprehensive reviews completed
+- Critical dependency fixes applied
+- Repository cleanup completed
+- 40+ actionable items identified
+
+---
+
+## 📝 Notes
+
+- Mark items as complete with `[x]` instead of `[ ]`
+- Update "Last Updated" date when making changes
+- Add notes about blockers or dependencies
+- Reference git commits for completed items
+- Keep this file in sync with actual progress
+
+---
+
+**Next Step**: Start with Priority 1, Task 1.1 (Setup Verification Script)
