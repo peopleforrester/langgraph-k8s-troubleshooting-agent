@@ -169,25 +169,240 @@ result = app.invoke({
 print(result["answer"])
 ```
 
-### 4. Visualization
+### 4. Visualizing Your First Graph ⭐ OBSERVABILITY #1
 
-Generate a visual representation of your graph:
+**Duration**: 20 minutes
+**Importance**: Critical for understanding graph structure
+
+#### Why Visualization Matters
+
+When building LangGraph applications, **seeing** your graph structure is essential:
+
+- **Mental Model Verification**: Does the visual match what you intended?
+- **Debugging**: Quickly spot missing edges or incorrect routing
+- **Communication**: Share graph structure with teammates
+- **Learning**: Understand complex flows visually before diving into code
+
+**Think of it like this:** You wouldn't build a building without blueprints. Similarly, don't build agents without visualizing their structure!
+
+#### Generating Visualizations
+
+LangGraph provides built-in visualization using Mermaid diagrams:
 
 ```python
 def visualize_graph(app):
+    """
+    Generate and save a visual representation of the graph.
+    This helps verify the structure matches your design.
+
+    Args:
+        app: Compiled graph application
+    """
     try:
+        # Generate PNG image of the graph
         png_data = app.get_graph().draw_mermaid_png()
-        with open("graph.png", "wb") as f:
+
+        # Save to file
+        output_path = "section_20_graph.png"
+        with open(output_path, "wb") as f:
             f.write(png_data)
-        print("✅ Graph saved to graph.png")
+
+        print(f"✅ Graph visualization saved to {output_path}")
+        print("   Open this file to see your graph structure!")
+
     except Exception as e:
-        print(f"⚠️  Visualization requires graphviz: {e}")
+        print(f"⚠️  Visualization failed: {e}")
+        print("   This is optional but helpful. Install graphviz if needed:")
+        print("   - macOS: brew install graphviz")
+        print("   - Ubuntu: sudo apt-get install graphviz")
+        print("   - Windows: Download from graphviz.org")
 ```
 
-Your graph should look like:
+#### What You Should See
+
+For Section 20's simple graph, the visualization should show:
+
 ```
-[START] → [answer] → [END]
+┌─────────┐
+│  START  │
+└────┬────┘
+     │
+     ↓
+┌─────────┐
+│ answer  │  (Your answer_k8s_question node)
+└────┬────┘
+     │
+     ↓
+┌─────────┐
+│   END   │
+└─────────┘
 ```
+
+**Key elements to identify:**
+- **START node**: Where execution begins
+- **answer node**: Your processing logic
+- **END node**: Where execution terminates
+- **Arrows**: Flow direction (always top to bottom for simple graphs)
+
+#### Understanding the Visual
+
+**Nodes (boxes):**
+- Each box represents a node function
+- Name matches what you used in `add_node("name", function)`
+- START and END are special system nodes
+
+**Edges (arrows):**
+- Show execution flow
+- Created by `set_entry_point`, `set_finish_point`, and `add_edge`
+- In simple graphs, flow is always linear
+
+**Colors (if shown):**
+- Different node types may have different colors
+- Entry/exit points often highlighted
+- (Colors depend on visualization tool)
+
+#### Hands-On Exercise
+
+**Step 1: Add visualization to your code**
+
+In your `agent.py` (or test script), add:
+
+```python
+if __name__ == "__main__":
+    # Create and compile graph
+    app = create_graph()
+    print("✅ Graph compiled!")
+
+    # VISUALIZE IT
+    visualize_graph(app)
+
+    # Now test it...
+    result = app.invoke({"question": "What is a pod?", "answer": ""})
+    print(f"Answer: {result['answer']}")
+```
+
+**Step 2: Run and generate visualization**
+
+```bash
+python section_20/solution/agent.py
+# or
+python section_20/starter/agent.py  # after implementing
+```
+
+**Step 3: Open the generated PNG**
+
+```bash
+# macOS:
+open section_20_graph.png
+
+# Linux:
+xdg-open section_20_graph.png
+
+# Windows:
+start section_20_graph.png
+```
+
+**Step 4: Verify your mental model**
+
+Ask yourself:
+- ✅ Does the graph have exactly one node (answer)?
+- ✅ Does START connect to answer?
+- ✅ Does answer connect to END?
+- ✅ Is there only one path through the graph?
+
+**If any answer is NO, your implementation doesn't match the design!**
+
+#### Common Visualization Issues
+
+**Problem: "ModuleNotFoundError: No module named 'pygraphviz'"**
+
+**Solution:** Install graphviz system package first, then Python package:
+
+```bash
+# macOS:
+brew install graphviz
+pip install pygraphviz
+
+# Ubuntu/Debian:
+sudo apt-get install graphviz libgraphviz-dev
+pip install pygraphviz
+
+# If pygraphviz fails, try this alternative:
+pip install pydot
+# LangGraph will use pydot as fallback
+```
+
+**Problem: Visualization shows unexpected nodes**
+
+**Solution:** Review your `create_graph()` function. Did you:
+- Add nodes you didn't intend to?
+- Forget to set entry or finish points?
+- Add edges incorrectly?
+
+**Problem: Can't open PNG file**
+
+**Solution:** Try text-based visualization instead:
+
+```python
+# In your visualize_graph function, add this fallback:
+try:
+    png_data = app.get_graph().draw_mermaid_png()
+    # ... save PNG ...
+except Exception as e:
+    # Fallback: Print text representation
+    print("\nGraph structure (text):")
+    print(app.get_graph().draw_mermaid())
+```
+
+#### Why This Matters (Observability #1)
+
+This is your **first** introduction to **observability** in LangGraph:
+
+**Observability = Understanding what your agent is doing**
+
+Throughout this course, you'll learn three levels of observability:
+
+1. **Observability #1 (Section 20)**: Visualize graph structure
+   - See the "blueprint" of your agent
+   - Verify design before running
+
+2. **Observability #2 (Section 40)**: LangGraph Studio
+   - Watch execution in real-time
+   - Inspect state at each node
+   - Debug interactively
+
+3. **Observability #3 (Section 60)**: LangSmith Tracing
+   - Record every execution
+   - Analyze performance and costs
+   - Debug production issues
+
+**Start building this habit now:** Always visualize your graph after creating it!
+
+#### Exercise Challenge
+
+Before moving on, try this:
+
+1. Generate your graph visualization
+2. Without looking at code, draw the graph on paper from memory
+3. Compare your drawing to the actual visualization
+4. If they don't match, why not? What did you misunderstand?
+
+**This exercise builds mental models - crucial for complex graphs later!**
+
+#### Summary
+
+**What you learned:**
+- Why visualization is critical for agent development
+- How to generate graph visualizations with `draw_mermaid_png()`
+- How to interpret node/edge diagrams
+- Common visualization issues and solutions
+- The importance of matching mental models to actual structure
+
+**Best practice going forward:**
+- Always visualize graphs after building them
+- Keep visualizations in your project for documentation
+- Use them to explain your design to others
+- Compare expected vs. actual structure when debugging
 
 ## Testing Your Agent
 
