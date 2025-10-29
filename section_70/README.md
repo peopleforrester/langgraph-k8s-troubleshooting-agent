@@ -381,14 +381,269 @@ while True:
     result = app.invoke(None, config)
 ```
 
+## Debugging HITL with LangSmith Traces
+
+**Now that tracing is enabled (from Section 60)**, you can use LangSmith to debug human-in-the-loop behavior.
+
+### Why Trace HITL Operations
+
+Human-in-the-loop adds complexity:
+- "Why did it interrupt here?"
+- "What was the state when approval was requested?"
+- "How long did the human take to respond?"
+- "Did the approval change the execution path?"
+
+**LangSmith traces show you exactly what happened.**
+
+### Viewing Interrupts in Traces
+
+**Step 1: Run query that triggers interrupt**
+
+```bash
+cd section_70/solution
+python agent.py
+# Ask: "Delete all pods in production namespace"  # Triggers approval
+```
+
+**Step 2: Open LangSmith**
+
+Go to https://smith.langchain.com → k8s-troubleshooter project
+
+**Step 3: Find the trace**
+
+Look for most recent trace with "interrupted" status
+
+**Step 4: Analyze interrupt behavior**
+
+Click through the trace to see:
+
+1. **Before interrupt:**
+   - Click `check_approval` node
+   - See output: `requires_approval: True`
+   - State shows dangerous keyword detected
+
+2. **At interrupt point:**
+   - Trace shows status: "Interrupted"
+   - `next` field shows: `["search"]` (pending node)
+   - Full state at interrupt is visible
+
+3. **After resume:**
+   - Find continuation trace (same thread_id)
+   - See how state was modified (if any)
+   - See execution completed from interrupt point
+
+### Practical Debugging Scenarios
+
+#### Scenario 1: "Why didn't it interrupt?"
+
+**Problem:** Expected approval but query executed immediately
+
+**Debug with LangSmith:**
+
+1. Find trace for the query
+2. Click `check_approval` node
+3. Check output: `requires_approval: False`
+4. **Root cause:** Keywords not matching
+
+**Example trace inspection:**
+```
+check_approval node:
+  Input: {"question": "Remove old pods"}
+  Output: {"requires_approval": False}  # ⚠️ Should be True!
+
+Root cause: "remove" not in dangerous_keywords list
+Solution: Add "remove" to dangerous_keywords
+```
+
+#### Scenario 2: "What state was saved at interrupt?"
+
+**Problem:** After approval, execution failed - what was the state?
+
+**Debug with LangSmith:**
+
+1. Find interrupted trace
+2. Check state at interrupt point
+3. See exactly what was saved:
+   - `requires_approval: True`
+   - `question: "..."`
+   - `search_query: "..."`
+   - All conversation history
+
+**Use case:** Verify state is correct before resume
+
+#### Scenario 3: "How long did approval take?"
+
+**Problem:** Track human response times
+
+**Debug with LangSmith:**
+
+1. Find interrupted trace
+2. Note timestamp of interrupt
+3. Find resume trace (same thread_id)
+4. Calculate time difference
+
+**Insights:**
+- Average approval time: 30 seconds
+- Longest wait: 5 minutes
+- Consider timeout after 2 minutes
+
+#### Scenario 4: "Did state modification work?"
+
+**Problem:** Modified state before resume, verify it worked
+
+**Debug with LangSmith:**
+
+1. Find interrupted trace
+2. Check state: `search_query: "Kubernetes delete pods"`
+3. Modify state: Change to `"Kubernetes safe pod removal"`
+4. Find resume trace
+5. Verify: `search_query: "Kubernetes safe pod removal"` ✅
+
+### Comparing Interrupted vs. Non-Interrupted Traces
+
+**Non-interrupted trace:**
+```
+route → check_approval → answer_direct → validate → END
+(no pauses)
+```
+
+**Interrupted trace:**
+```
+route → check_approval → [INTERRUPT]
+(pause for human)
+[RESUME] → search → answer → validate → END
+```
+
+**In LangSmith:**
+- Interrupted traces show "interrupted" status
+- Resume shows as separate trace with same thread_id
+- Can correlate the two traces
+- See total time including human delay
+
+### Best Practices for HITL Tracing
+
+**1. Add metadata for approval tracking**
+
+```python
+config = {
+    "configurable": {"thread_id": "user-123"},
+    "metadata": {
+        "requires_approval": state.get("requires_approval"),
+        "approval_reason": "dangerous operation",
+        "user_role": "admin"
+    }
+}
+```
+
+**2. Track approval decisions in state**
+
+```python
+class AgentState(TypedDict):
+    # ...
+    approval_history: Annotated[list, add]  # Track all approvals
+
+def check_approval(state):
+    needs_approval = # ... check logic
+    if needs_approval:
+        return {
+            "requires_approval": True,
+            "approval_history": [{
+                "timestamp": time.time(),
+                "reason": "dangerous keywords detected",
+                "question": state["question"]
+            }]
+        }
+```
+
+Then in traces, see full approval history!
+
+**3. Use trace filtering**
+
+In LangSmith dashboard:
+- Filter by: `metadata.requires_approval = true`
+- See all queries that needed approval
+- Analyze patterns: What triggers approval most?
+
+**4. Monitor approval rates**
+
+Track metrics:
+- % of queries requiring approval
+- Average approval time
+- Most common approval reasons
+
+### Exercise: Debug Your HITL Flow
+
+**Goal:** Use LangSmith to verify HITL works correctly
+
+**Steps:**
+
+1. **Run approval flow**
+   ```bash
+   python section_70/solution/agent.py
+   # Ask: "Delete all deployments in production"
+   ```
+
+2. **Before approving, check LangSmith:**
+   - Find interrupted trace
+   - Verify `check_approval` output
+   - Check `requires_approval` field
+   - Note the `next` pending nodes
+
+3. **Approve and resume**
+   ```python
+   # In your code, resume execution
+   result = app.invoke(None, config)
+   ```
+
+4. **Check resume trace:**
+   - Find continuation trace (same thread_id)
+   - Verify it picked up where it left off
+   - Check if search executed
+   - Verify final answer
+
+5. **Answer these questions:**
+   - What was the exact state at interrupt?
+   - How many nodes executed before interrupt?
+   - How many nodes executed after resume?
+   - What was the total execution time?
+
+### When to Check Traces for HITL
+
+**During development:**
+- Verify interrupts trigger at right points
+- Check state is correct at interrupt
+- Ensure resume works properly
+
+**In production:**
+- Monitor approval patterns
+- Track approval times
+- Debug failed approvals
+- Analyze user behavior
+
+### Summary: HITL + Tracing = Complete Visibility
+
+You now have full observability for human-in-the-loop:
+
+1. **Studio (Section 40)**: Debug HITL in development
+   - See interrupt points visually
+   - Step through before/after interrupt
+
+2. **LangSmith (Section 60+)**: Analyze HITL in production
+   - Historical interrupt records
+   - Approval time tracking
+   - State at interrupt point
+   - Resume behavior verification
+
+**Use both tools together for comprehensive HITL debugging!**
+
 ## What's Next
 
-Section 80 adds:
-- Production deployment patterns
-- Error handling and retries
-- Rate limiting and quotas
-- Monitoring and alerting
-- Security best practices
+Section 80: **Tool Mastery** - Deep dive into debugging with Studio and LangSmith
+- Studio advanced techniques
+- LangSmith trace analysis patterns
+- Combining tools for complex debugging
+- Production incident investigation
+- Performance optimization strategies
 
 ## Resources
 
