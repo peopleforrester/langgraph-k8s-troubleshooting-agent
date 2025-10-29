@@ -48,6 +48,12 @@ htmlcov/
 *.log
 k8s_agent.log
 
+# Python version managers
+.python-version
+
+# Internal planning docs
+main.py
+
 # LangGraph / LangChain
 .langsmith/
 .langgraph/

@@ -56,11 +56,11 @@ cp .env.example .env
 
 ```bash
 # Start with Section 20 (Hello World)
-cd section-20/solution
+cd section_20/solution
 python agent.py
 
 # Or jump to final version
-cd section-80/solution
+cd section_80/solution
 python agent.py
 ```
 
