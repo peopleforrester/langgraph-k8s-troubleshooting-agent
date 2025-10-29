@@ -9,6 +9,31 @@
 - Understand LangGraph memory patterns
 - Manage context window limits
 
+## Course Narrative
+
+**Where you are:**
+- ✅ **Section 20:** Built the foundation (StateGraph basics)
+- ✅ **Section 30:** Added intelligence (tools, routing, LLM)
+- ✅ **Section 40:** Added reliability (self-correction, Studio debugging)
+
+**The gap:** Your agent works great for single questions, but real troubleshooting involves conversations:
+- "What is a pod?"
+- "How do I restart it?" ← *"it"* refers to the pod from the previous question
+- "What if it fails again?" ← Agent needs context from the whole conversation
+
+**The breakthrough:** In this section, you'll add:
+1. **Conversation memory** - Track history across multiple turns
+2. **Context management** - Handle token limits intelligently
+3. **Streaming** - Show answers as they're generated (token-by-token)
+
+**Why streaming matters:** Users don't want to wait. Streaming makes your agent feel responsive and professional. This is a critical user experience feature.
+
+**The evolution:**
+- **Before:** One question → One answer → Done
+- **Now:** Multi-turn conversations with memory and streaming
+
+Your agent is becoming conversational and production-ready.
+
 ## What You'll Build
 
 **K8s Troubleshooter v0.4** - A conversational agent that:

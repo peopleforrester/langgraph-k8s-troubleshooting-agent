@@ -6,8 +6,43 @@
 - Use `MemorySaver` for in-memory state storage
 - Manage multi-session conversations with thread IDs
 - Understand checkpoint snapshots and state recovery
-- Configure optional LangSmith tracing
-- Debug persistent agent behavior
+- Configure LangSmith tracing for production observability
+- Debug persistent agent behavior with traces
+
+## Course Narrative
+
+**Your journey:**
+- ✅ **Section 20:** Foundation (StateGraph, visualization - Observability #1)
+- ✅ **Section 30:** Intelligence (tools, routing, LLM)
+- ✅ **Section 40:** Reliability (self-correction, Studio - Observability #2)
+- ✅ **Section 50:** Memory (conversations, streaming)
+
+**The missing piece:** Your agent has memory *within* a session, but what happens when:
+- The process restarts?
+- You have multiple users?
+- You need to debug what happened in production yesterday?
+
+**The breakthrough - Observability #3:** This section adds two critical production features:
+
+1. **Checkpointing** - Persistent state storage
+   - Save conversation state after every step
+   - Resume conversations across restarts
+   - Support multiple concurrent users with thread IDs
+
+2. **LangSmith tracing (REQUIRED)** - Production observability
+   - Track every execution in production
+   - Analyze performance and costs
+   - Debug issues using historical traces
+   - Monitor your agent at scale
+
+**The complete observability stack:**
+- ✅ **Observability #1 (Section 20):** Visualize graph structure
+- ✅ **Observability #2 (Section 40):** Debug with Studio (development)
+- **Observability #3 (Section 60 - now):** Trace with LangSmith (production)
+
+**Why this matters:** Studio is great for development, but you can't run Studio in production. LangSmith gives you visibility into every production execution. This is how you debug real user issues.
+
+**From here forward:** All subsequent sections use LangSmith. It's no longer optional—it's how professional agents are built.
 
 ## What You'll Build
 

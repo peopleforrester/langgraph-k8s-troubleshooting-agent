@@ -10,6 +10,25 @@ By the end of this section, you will be able to:
 - Visualize your graph structure
 - Understand the basic flow of a LangGraph application
 
+## Course Narrative
+
+Welcome to your first build! In Section 10, you set up your environment and learned what LangGraph is conceptually. Now it's time to build something real.
+
+**Where you are:** This is the foundation. Everything you build in Sections 30-80 will build on the core concepts you learn here.
+
+**What you're building:** A simple K8s troubleshooting agent with hardcoded answers. It may seem basic, but you'll learn the fundamental building blocks: StateGraph, nodes, edges, and state flow.
+
+**The journey ahead:**
+- **Section 20 (now):** Master StateGraph basics
+- **Section 30:** Add real tools (search, LLM)
+- **Section 40:** Debug with LangGraph Studio
+- **Section 50:** Add memory and streaming
+- **Section 60:** Production tracing with LangSmith
+- **Section 70:** Human-in-the-loop workflows
+- **Section 80:** Master all your debugging tools
+
+**Start simple.** This foundation is critical for everything that follows.
+
 ## The Challenge
 
 Build a basic Kubernetes troubleshooting assistant that can answer simple questions about K8s concepts using hardcoded responses.

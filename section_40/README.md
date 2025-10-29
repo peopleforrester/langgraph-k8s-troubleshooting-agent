@@ -8,6 +8,34 @@
 - Understand retry logic with max attempts
 - Debug graphs with cycles using LangGraph Studio
 
+## Course Narrative
+
+**Your journey so far:**
+- ✅ **Section 20:** Built a basic agent (linear flow)
+- ✅ **Section 30:** Added tools and routing (branching flow)
+
+**The challenge:** Your agent works, but how do you debug it when something goes wrong? When you add loops (validation, retries), visualizing execution becomes critical.
+
+**The breakthrough - Observability #2:** LangGraph Studio lets you:
+- See your graph execute in real-time
+- Inspect state at every node
+- Step through execution interactively
+- Understand exactly what your agent is doing
+
+**What you're adding:**
+1. **Self-correction loops** - Your agent validates its own answers and retries if needed
+2. **State reducers** - Track attempts and history across loop iterations
+3. **Studio debugging** - Master the tool you'll use for every future project
+
+**Why Studio matters:** Section 20 showed you the graph structure (Observability #1). Studio shows you the graph *running* (Observability #2). This is where debugging becomes visual and intuitive.
+
+**The observability progression:**
+- ✅ **Section 20:** Visualize static graph structure
+- **Section 40 (now):** Debug with interactive Studio
+- **Section 60:** Production tracing with LangSmith
+
+This is your debugging superpower.
+
 ## What You'll Build
 
 **K8s Troubleshooter v0.3** - A self-correcting agent that:

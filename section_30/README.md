@@ -10,6 +10,25 @@ By the end of this section, you will be able to:
 - Build multi-path workflows (search vs. direct answer)
 - Understand when to use tools vs. hardcoded logic
 
+## Course Narrative
+
+**What you've learned:** In Section 20, you built your first agent with hardcoded answers. You mastered StateGraph basics, nodes, and linear flow.
+
+**What's changing:** Your agent was smart enough to answer questions, but it could only handle what you programmed. Real troubleshooting agents need to search for information and make decisions.
+
+**The breakthrough:** In this section, you'll add two game-changing capabilities:
+1. **Conditional routing** - Your graph can branch! Different questions take different paths.
+2. **Real tools** - Web search (Tavily) and LLM reasoning (GPT-4) make your agent truly intelligent.
+
+**Why it matters:** This is where agents become powerful. Instead of `if/else` statements, you're building a system that decides what to do based on the question.
+
+**The progression:**
+- ✅ **Section 20:** Linear graph with hardcoded logic
+- **Section 30 (now):** Branching graph with real tools
+- **Next:** Debugging, memory, production features
+
+Your agent just leveled up.
+
 ## The Challenge
 
 Upgrade the K8s Troubleshooter from Section 20 to intelligently decide when to search documentation vs. answer directly, and use an LLM to generate contextual answers from search results.

@@ -10,6 +10,47 @@
 - Build interactive debugging workflows
 - Handle rejection and modification scenarios
 
+## Course Narrative
+
+**What you've built:**
+- ✅ **Sections 20-30:** Foundation with tools and routing
+- ✅ **Section 40:** Self-correction with loops (Studio debugging)
+- ✅ **Section 50:** Conversations with memory and streaming
+- ✅ **Section 60:** Persistence and production observability (LangSmith)
+
+**The reality check:** Your agent is sophisticated, but it's fully autonomous. It searches, generates answers, and executes without human oversight. What if:
+- It's about to perform a dangerous operation?
+- You want to review its plan before it acts?
+- You need to correct its course mid-execution?
+
+**The solution - Human-in-the-Loop (HITL):**
+
+This section adds **human oversight** with interrupts:
+- Pause execution at critical decision points
+- Inspect state before proceeding
+- Approve, reject, or modify the agent's plan
+- Resume execution with human input
+
+**Key use cases:**
+- **Safety:** Require approval for dangerous operations ("delete pods")
+- **Debugging:** Pause at any node to inspect state
+- **Quality:** Review answers before sending to users
+- **Control:** Let humans correct agent mistakes mid-execution
+
+**With observability:** Since Section 60 enabled LangSmith tracing, you can now:
+- See interrupts in traces
+- Analyze approval patterns
+- Debug HITL workflows in production
+- Track human response times
+
+**The pattern:**
+1. Agent runs until interrupt
+2. Human reviews state
+3. Human approves/modifies
+4. Agent continues with human input
+
+Your agent is now supervised, safe, and interactive.
+
 ## What You'll Build
 
 **K8s Troubleshooter v0.6** - An interactive agent that:
