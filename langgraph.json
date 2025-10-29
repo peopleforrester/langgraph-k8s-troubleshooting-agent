@@ -1,0 +1,13 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "section_20": "./section_20/solution/agent.py:create_graph",
+    "section_30": "./section_30/solution/agent.py:create_graph",
+    "section_40": "./section_40/solution/agent.py:create_graph",
+    "section_50": "./section_50/solution/agent.py:create_graph",
+    "section_60": "./section_60/solution/agent.py:create_graph",
+    "section_70": "./section_70/solution/agent.py:create_graph",
+    "section_80": "./section_80/solution/agent.py:create_production_graph"
+  },
+  "env": ".env"
+}
