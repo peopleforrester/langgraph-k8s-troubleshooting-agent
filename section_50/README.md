@@ -275,15 +275,470 @@ All 9 tests should pass.
 3. **Test with long conversations:**
    Create test cases with many messages to verify summarization triggers
 
-## Advanced: Streaming (Preview)
+## Streaming for Responsive UX ⭐ CRITICAL
 
-Section 60 will cover streaming responses for real-time output:
+**Duration**: 30 minutes
+**Importance**: Essential for production user experience
+
+### Why Streaming Matters
+
+**The problem without streaming:**
 
 ```python
-# Preview: streaming syntax (covered in Section 60)
-for chunk in app.stream(state):
-    print(chunk)
+# User asks question
+result = app.invoke({"question": "Explain K8s networking"})
+# User waits... 10 seconds...  20 seconds... 30 seconds...
+print(result["answer"])  # Finally!
 ```
+
+**User experience:**
+- Looks frozen/broken
+- No feedback during processing
+- Users don't know if it's working
+- Poor perception of performance
+- Leads to repeated clicks, abandoned requests
+
+**With streaming:**
+- Users see immediate progress
+- Tokens appear as they're generated
+- Clear feedback at each step ("Searching docs...", "Analyzing results...")
+- Perceived as much faster
+- Professional, responsive interface
+
+**Modern expectations:** Users expect streaming (ChatGPT, Claude, etc. all stream). Your agent should too!
+
+### Token-by-Token Streaming
+
+Stream LLM responses as tokens are generated, not all at once.
+
+#### Basic Streaming Pattern
+
+```python
+from langgraph.types import StreamWriter
+
+# In your node function
+def answer_with_search(state: AgentState, writer: StreamWriter) -> dict:
+    """Generate answer with streaming"""
+
+    # Build prompt as before
+    prompt = f"Answer this K8s question: {state['question']}"
+
+    # Stream the LLM response
+    full_answer = ""
+    for chunk in llm.stream(prompt):
+        if chunk.content:
+            # Write chunk to stream
+            writer({"answer_chunk": chunk.content})
+            # Build full answer
+            full_answer += chunk.content
+
+    # Return complete answer for state
+    return {"answer": full_answer}
+```
+
+#### Invoking with Streaming
+
+```python
+# Client side: Receive and display streams
+import sys
+
+# Stream mode: Get token-by-token updates
+for event in app.stream(
+    {"question": "What is a pod?"},
+    stream_mode="updates"  # Or "messages" for message-level streaming
+):
+    # Each event contains updates from nodes
+    for node_name, node_output in event.items():
+        if "answer_chunk" in node_output:
+            # Print without newline, flush immediately
+            print(node_output["answer_chunk"], end="", flush=True)
+
+print()  # Final newline
+```
+
+### Progress Updates for Multi-Step Operations
+
+Beyond LLM streaming, provide progress for long operations.
+
+#### Pattern: Custom Progress Messages
+
+```python
+def search_k8s_docs(state: AgentState, writer: StreamWriter) -> dict:
+    """Search with progress updates"""
+
+    # Notify user: Starting search
+    writer({"status": "🔍 Searching Kubernetes documentation..."})
+
+    try:
+        results = search_tool.invoke(state["search_query"])
+
+        # Notify user: Search complete
+        writer({"status": f"✅ Found {len(results)} relevant sources"})
+
+        return {"search_results": results}
+
+    except Exception as e:
+        writer({"status": f"⚠️  Search failed: {e}"})
+        return {"search_results": []}
+
+
+def answer_with_search(state: AgentState, writer: StreamWriter) -> dict:
+    """Generate answer with progress"""
+
+    # Notify user: Analyzing results
+    writer({"status": "🤔 Analyzing documentation and generating answer..."})
+
+    # Stream the answer (as shown above)
+    full_answer = ""
+    for chunk in llm.stream(prompt):
+        if chunk.content:
+            writer({"answer_chunk": chunk.content})
+            full_answer += chunk.content
+
+    writer({"status": "✅ Answer complete!"})
+
+    return {"answer": full_answer}
+```
+
+#### Client: Handle Progress + Streaming
+
+```python
+import sys
+
+current_status = ""
+answer_buffer = ""
+
+for event in app.stream({"question": "How do I debug CrashLoopBackOff?"}, stream_mode="updates"):
+    for node_name, output in event.items():
+
+        # Progress updates
+        if "status" in output:
+            # Clear previous status, show new one
+            status = output["status"]
+            print(f"\r{status}", end="", flush=True)
+            current_status = status
+
+        # Answer streaming
+        if "answer_chunk" in output:
+            # First chunk: Clear status, start answer
+            if not answer_buffer:
+                print(f"\r{' ' * len(current_status)}\r", end="")  # Clear status line
+                print("\n💡 Answer:\n", flush=True)
+
+            # Print chunk
+            chunk = output["answer_chunk"]
+            print(chunk, end="", flush=True)
+            answer_buffer += chunk
+
+print()  # Final newline
+```
+
+**Output looks like:**
+```
+🔍 Searching Kubernetes documentation...
+✅ Found 3 relevant sources
+🤔 Analyzing documentation and generating answer...
+
+💡 Answer:
+CrashLoopBackOff occurs when a container in a pod repeatedly crashes...
+[streams in real-time]
+...you can debug this using these kubectl commands...
+```
+
+### Stream Modes
+
+LangGraph supports different streaming modes:
+
+#### 1. `stream_mode="updates"` (Recommended)
+
+Streams node outputs as they complete:
+
+```python
+for event in app.stream(state, stream_mode="updates"):
+    # event = {"node_name": {"field": "value"}}
+    for node_name, output in event.items():
+        print(f"Node '{node_name}' output: {output}")
+```
+
+**Use for:** Custom progress messages, token streaming
+
+#### 2. `stream_mode="messages"`
+
+Streams LLM message generation:
+
+```python
+for event in app.stream(state, stream_mode="messages"):
+    # event = (message_chunk, metadata)
+    message, metadata = event
+    if message.content:
+        print(message.content, end="", flush=True)
+```
+
+**Use for:** Simple LLM response streaming
+
+#### 3. `stream_mode="values"`
+
+Streams complete state after each node:
+
+```python
+for state in app.stream(initial_state, stream_mode="values"):
+    print(f"Current state: {state}")
+```
+
+**Use for:** Debugging, monitoring full state evolution
+
+#### 4. Multiple modes:
+
+```python
+for event in app.stream(state, stream_mode=["messages", "updates"]):
+    # Process both message chunks and custom updates
+    pass
+```
+
+### Best Practices
+
+#### 1. Always Stream LLM Responses in Production
+
+```python
+# ❌ Bad: No streaming
+response = llm.invoke(prompt)
+return {"answer": response.content}
+
+# ✅ Good: Stream tokens
+full_answer = ""
+for chunk in llm.stream(prompt):
+    if chunk.content:
+        writer({"answer_chunk": chunk.content})
+        full_answer += chunk.content
+return {"answer": full_answer}
+```
+
+#### 2. Provide Progress for Long Operations
+
+```python
+# ❌ Bad: Silent during search
+results = search_tool.invoke(query)
+
+# ✅ Good: Show progress
+writer({"status": "🔍 Searching..."})
+results = search_tool.invoke(query)
+writer({"status": f"✅ Found {len(results)} results"})
+```
+
+#### 3. Clear Status Before Streaming Content
+
+```python
+# Show progress first
+writer({"status": "Generating answer..."})
+
+# Clear status before streaming
+writer({"status": ""})  # Or use \r to overwrite
+
+# Now stream answer
+for chunk in llm.stream(prompt):
+    writer({"answer_chunk": chunk.content})
+```
+
+#### 4. Handle Errors in Streams
+
+```python
+try:
+    for chunk in llm.stream(prompt):
+        writer({"answer_chunk": chunk.content})
+except Exception as e:
+    writer({"status": f"⚠️  Error: {e}"})
+    writer({"answer_chunk": "\n\n[Error occurred during generation]"})
+```
+
+### Hands-On Exercise
+
+**Goal:** Add streaming to your K8s Troubleshooter
+
+**Step 1: Update node functions to accept `writer`**
+
+```python
+def answer_with_search(state: AgentState, writer: StreamWriter) -> dict:
+    # Add writer parameter
+    pass
+```
+
+**Step 2: Add progress messages**
+
+```python
+writer({"status": "🔍 Searching K8s docs..."})
+# ... search ...
+writer({"status": "✅ Search complete"})
+```
+
+**Step 3: Stream LLM response**
+
+```python
+full_answer = ""
+for chunk in llm.stream(prompt):
+    if chunk.content:
+        writer({"answer_chunk": chunk.content})
+        full_answer += chunk.content
+return {"answer": full_answer}
+```
+
+**Step 4: Test with streaming client**
+
+```python
+for event in app.stream(
+    {"question": "What is a pod?"},
+    stream_mode="updates"
+):
+    for node_name, output in event.items():
+        if "status" in output:
+            print(f"\r{output['status']}", end="", flush=True)
+        if "answer_chunk" in output:
+            print(output["answer_chunk"], end="", flush=True)
+```
+
+**Step 5: Compare UX**
+
+Run the same question with and without streaming:
+
+```python
+# Without streaming (blocking)
+import time
+start = time.time()
+result = app.invoke({"question": "Explain K8s networking"})
+print(f"Took {time.time() - start:.2f}s")
+print(result["answer"])
+
+# With streaming (responsive)
+start = time.time()
+for event in app.stream({"question": "Explain K8s networking"}, stream_mode="updates"):
+    # User sees progress immediately!
+    pass
+print(f"Took {time.time() - start:.2f}s (but felt faster!)")
+```
+
+### Common Streaming Issues
+
+**Problem: Nothing streams until the end**
+
+**Solution:** Ensure you're calling `writer()` inside loops:
+
+```python
+# ❌ Wrong: Writes after loop completes
+full = ""
+for chunk in llm.stream(prompt):
+    full += chunk.content
+writer({"answer": full})  # Too late!
+
+# ✅ Correct: Writes each chunk
+for chunk in llm.stream(prompt):
+    writer({"answer_chunk": chunk.content})  # Real-time!
+```
+
+**Problem: Progress messages don't show**
+
+**Solution:** Use `stream_mode="updates"` not `stream_mode="messages"`:
+
+```python
+# "messages" mode only shows LLM content
+# "updates" mode shows custom writer() calls
+for event in app.stream(state, stream_mode="updates"):  # ✅
+    pass
+```
+
+**Problem: Output is buffered, not real-time**
+
+**Solution:** Use `flush=True` in print:
+
+```python
+print(chunk, end="", flush=True)  # ✅ Immediate
+print(chunk, end="")  # ❌ Buffered
+```
+
+**Problem: Concurrent writes cause garbled output**
+
+**Solution:** LangGraph handles this internally. If you see issues:
+- Ensure only one writer per node
+- Don't write from multiple threads
+
+### Streaming in Production
+
+**Web Applications:**
+
+```python
+# FastAPI example
+from fastapi import FastAPI
+from fastapi.responses import StreamingResponse
+
+app = FastAPI()
+
+@app.post("/query")
+async def query_agent(question: str):
+    async def generate():
+        for event in agent_app.stream(
+            {"question": question},
+            stream_mode="updates"
+        ):
+            for node_name, output in event.items():
+                if "answer_chunk" in output:
+                    # Yield chunk for SSE (Server-Sent Events)
+                    yield f"data: {output['answer_chunk']}\n\n"
+
+    return StreamingResponse(generate(), media_type="text/event-stream")
+```
+
+**CLI Applications:**
+
+```python
+# Rich terminal output
+from rich.console import Console
+from rich.live import Live
+
+console = Console()
+
+with Live(console=console, refresh_per_second=10) as live:
+    status_text = ""
+    answer_text = ""
+
+    for event in app.stream(state, stream_mode="updates"):
+        for node, output in event.items():
+            if "status" in output:
+                status_text = output["status"]
+            if "answer_chunk" in output:
+                answer_text += output["answer_chunk"]
+
+            # Update display
+            live.update(f"{status_text}\n\n{answer_text}")
+```
+
+### Why This Matters
+
+Streaming transforms user experience from **"Is this broken?"** to **"This is working great!"**
+
+**Metrics:**
+- Perceived performance: 2-3x faster
+- User satisfaction: Significantly higher
+- Abandonment rate: Much lower
+- Professional appearance: Essential for production
+
+**Modern users expect streaming.** Not providing it makes your agent feel outdated.
+
+### Summary
+
+**What you learned:**
+- Why streaming is critical for UX
+- Token-by-token LLM streaming with `llm.stream()`
+- Custom progress updates with `StreamWriter`
+- Different stream modes and their use cases
+- Best practices for production streaming
+- Common issues and solutions
+
+**Best practice going forward:**
+- Always stream LLM responses in production
+- Provide progress updates for long operations
+- Test streaming UX vs. blocking UX
+- Use `flush=True` for real-time output
+- Handle errors gracefully in streams
+
+**Your agent now provides a professional, responsive experience! 🚀**
 
 ## What's Next
 
