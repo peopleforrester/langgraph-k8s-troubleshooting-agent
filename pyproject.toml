@@ -39,8 +39,10 @@ dev = [
 ]
 observability = [
     "langsmith",
-    "langgraph-studio",
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["section_10", "section_20", "section_30", "section_40", "section_50", "section_60", "section_70", "section_80", "tests"]
 
 [build-system]
 requires = ["hatchling"]
