@@ -281,10 +281,45 @@ cd langgraph-k8s-troubleshooting-agent
 
 ### Step 7: Verify Setup
 
-Create a test file to verify everything works:
+**Automated Verification (Recommended):**
+
+We provide an automated script that checks everything for you:
+
+```bash
+# Run the automated verification script
+uv run python scripts/verify_setup.py
+```
+
+This script will check:
+- ✅ Python version (3.10+)
+- ✅ All required dependencies installed
+- ✅ LangGraph CLI available
+- ✅ `.env` file exists and is properly configured
+- ✅ API keys are valid format
+- ⚠️  Optional dependencies (warnings only)
+
+**Expected output if successful:**
+```
+🎉 PERFECT! All systems ready!
+✅ All dependencies installed
+✅ Environment configured correctly
+✅ API keys validated
+✅ Ready for all sections (10-80)
+```
+
+**If you see errors:**
+- Follow the suggestions in the error messages
+- See docs/setup-guide.md for detailed troubleshooting
+- Check .env.example for correct API key format
+
+---
+
+**Manual Verification (Alternative):**
+
+If you prefer to test manually, create a test file:
 
 ```python
-# test_setup.py
+# test_setup_manual.py
 from dotenv import load_dotenv
 import os
 from langchain_openai import ChatOpenAI
