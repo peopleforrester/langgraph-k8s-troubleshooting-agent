@@ -344,6 +344,510 @@ OPENAI_API_KEY=sk-your-key-here
 4. **Search path**: search → answer_with_search → END
 5. **Direct path**: answer_direct → END
 
+---
+
+## 🎯 Routing Deep Dive
+
+Routing is the **decision-making core** of your agent. Let's explore different routing strategies and when to use each.
+
+### Keyword-Based Routing (Current Implementation)
+
+The starter code uses keyword matching:
+
+```python
+def route_question(state: AgentState) -> dict:
+    question = state["question"].lower()
+
+    # Keywords that suggest complexity
+    complex_keywords = [
+        "troubleshoot", "debug", "error", "crash",
+        "not working", "failed", "issue"
+    ]
+
+    # Keywords for basic concepts
+    basic_keywords = ["what is", "define", "explain"]
+
+    needs_search = any(kw in question for kw in complex_keywords)
+    is_basic = any(kw in question for kw in basic_keywords)
+
+    return {"needs_search": needs_search and not is_basic}
+```
+
+**Pros**:
+- ⚡ Fast (no API calls)
+- 💰 Free (no LLM cost)
+- 🎯 Predictable behavior
+- ✅ Good for known patterns
+
+**Cons**:
+- ❌ Limited to predefined patterns
+- ❌ Can't handle nuanced questions
+- ❌ Requires manual keyword maintenance
+
+**Best for**: Well-defined domains with predictable question patterns.
+
+---
+
+### LLM-Based Routing (Advanced)
+
+Use an LLM to classify questions:
+
+```python
+def route_question_with_llm(state: AgentState) -> dict:
+    """Use LLM to intelligently classify question complexity."""
+    from langchain_openai import ChatOpenAI
+
+    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
+
+    prompt = f"""Classify this Kubernetes question as SIMPLE or COMPLEX:
+
+Question: {state['question']}
+
+SIMPLE: Basic definitions, "what is X", conceptual questions
+COMPLEX: Troubleshooting, debugging, "how to fix", specific errors
+
+Respond with only: SIMPLE or COMPLEX"""
+
+    response = llm.invoke(prompt)
+    classification = response.content.strip().upper()
+
+    return {"needs_search": classification == "COMPLEX"}
+```
+
+**Pros**:
+- ✅ Handles nuanced questions
+- ✅ Adapts to context
+- ✅ No manual keyword maintenance
+- ✅ Better accuracy for edge cases
+
+**Cons**:
+- 💰 Costs ~$0.15 per 1M tokens
+- ⏱️ Slower (~500ms latency)
+- 🎲 Less predictable
+- 🔑 Requires API key
+
+**Best for**: Production systems with budget for LLM calls, complex domains.
+
+---
+
+### Hybrid Routing (Production Pattern)
+
+Combine both approaches:
+
+```python
+def route_question_hybrid(state: AgentState) -> dict:
+    """Fast keyword check first, LLM for ambiguous cases."""
+    question = state["question"].lower()
+
+    # Fast path: obvious cases
+    if any(kw in question for kw in ["what is", "define"]):
+        return {"needs_search": False}
+
+    if any(kw in question for kw in ["crashloopbackoff", "oomkilled"]):
+        return {"needs_search": True}
+
+    # Ambiguous: use LLM
+    return route_question_with_llm(state)
+```
+
+**Best of both worlds**: Fast for 80% of cases, intelligent for edge cases.
+
+---
+
+### When to Use Each Strategy
+
+| Scenario | Strategy | Why |
+|----------|----------|-----|
+| Prototype/MVP | Keyword | Fast to build, no cost |
+| Well-defined domain | Keyword | Predictable patterns |
+| Open-ended questions | LLM | Handles nuance |
+| Production (high traffic) | Hybrid | Cost-effective + accurate |
+| Tight budget | Keyword | Zero cost |
+| Latency-sensitive | Keyword | No API latency |
+
+---
+
+### Routing Decision Visualization
+
+Use LangGraph Studio to see routing in action:
+
+1. **Open Studio**: `langgraph dev`
+2. **Select section_30 graph**
+3. **Run test questions**:
+   - "What is a pod?" → Watch it route to `answer_direct`
+   - "How do I debug CrashLoopBackOff?" → Watch it route to `search`
+4. **Inspect state**: See `needs_search` field at each step
+
+**Studio shows you**:
+- Which path was chosen
+- Why (inspect `needs_search` boolean)
+- State at each node
+- Timing for each step
+
+---
+
+## 🛠️ Tool Integration Patterns
+
+Tools make your agent powerful. But when should you use them?
+
+### When to Use External Tools vs Hardcoded Logic
+
+**Use hardcoded responses when**:
+- ✅ Answer is static (definitions, facts)
+- ✅ You control the knowledge (internal docs)
+- ✅ Speed matters (no API latency)
+- ✅ Cost matters (no API charges)
+
+**Use external tools when**:
+- ✅ Knowledge changes frequently (latest K8s docs)
+- ✅ Answer requires current information
+- ✅ You don't have the data
+- ✅ Domain is too large to hardcode
+
+**Example decision**:
+```python
+# "What is a pod?" → Hardcode (definition won't change)
+# "What's new in Kubernetes 1.31?" → Tool (need current info)
+# "How to troubleshoot OOMKilled?" → Tool (complex, needs docs)
+```
+
+---
+
+### Tool Selection: Tavily vs Alternatives
+
+**Why Tavily?**
+- ✅ Designed for AI agents (structured output)
+- ✅ Filters noise (returns relevant content)
+- ✅ Free tier: 1,000 searches/month
+- ✅ Fast (~1-2 second response)
+- ✅ LangChain integration
+
+**Alternatives**:
+
+| Tool | Use Case | Cost |
+|------|----------|------|
+| **Tavily** | General web search | $1/1K searches |
+| **Google Search API** | Broader results | $5/1K queries |
+| **Bing Search** | Microsoft ecosystem | $7/1K queries |
+| **Custom scraper** | Specific sites | Infrastructure cost |
+
+**For K8s troubleshooting**: Tavily is ideal because it:
+- Finds official docs (kubernetes.io)
+- Returns clean, relevant text
+- Handles technical queries well
+
+---
+
+### Tool Error Handling
+
+Always handle tool failures gracefully:
+
+```python
+def search_k8s_docs(state: AgentState) -> dict:
+    """Search with error handling."""
+    try:
+        search_tool = TavilySearchResults(max_results=3)
+        results = search_tool.invoke(state["search_query"])
+        return {"search_results": results}
+
+    except Exception as e:
+        # Don't crash - return helpful error
+        return {
+            "search_results": [],
+            "answer": f"Search temporarily unavailable. Please try: kubectl docs for {state['search_query']}"
+        }
+```
+
+**Why this matters**: Production agents can't crash on API failures.
+
+---
+
+### Tool Rate Limiting
+
+**Tavily free tier**: 1,000 searches/month
+
+**Strategies to stay under limit**:
+
+1. **Cache results** (Section 50):
+   ```python
+   # Don't search twice for same question
+   if question in cache:
+       return cache[question]
+   ```
+
+2. **Route intelligently**: Don't search for basic questions
+
+3. **Batch similar questions**: Group related searches
+
+4. **Monitor usage**:
+   ```python
+   import os
+   SEARCH_COUNT = 0
+
+   def search_with_tracking(query):
+       global SEARCH_COUNT
+       SEARCH_COUNT += 1
+       if SEARCH_COUNT > 900:  # Warn at 90%
+           print("⚠️ Approaching search limit!")
+       # ... do search
+   ```
+
+---
+
+## 🐛 Debugging Routing Decisions
+
+Your agent routed wrong? Here's how to debug.
+
+### Why Did It Route This Way?
+
+**Debug pattern**:
+```python
+def route_question(state: AgentState) -> dict:
+    question = state["question"].lower()
+
+    # Log routing logic
+    print(f"🔍 Routing: {question}")
+
+    needs_search = any(kw in question for kw in complex_keywords)
+
+    # Show decision
+    print(f"  → needs_search: {needs_search}")
+    print(f"  → Matched keywords: {[kw for kw in complex_keywords if kw in question]}")
+
+    return {"needs_search": needs_search}
+```
+
+**What you'll see**:
+```
+🔍 Routing: how do i troubleshoot crashloopbackoff?
+  → needs_search: True
+  → Matched keywords: ['troubleshoot']
+```
+
+---
+
+### Using Studio to Inspect Routing
+
+**Studio is your routing microscope**:
+
+1. **Run a question**: "How do pods communicate?"
+2. **Click the `route` node**
+3. **Inspect output**:
+   ```json
+   {
+     "needs_search": true,
+     "search_query": "Kubernetes pod communication"
+   }
+   ```
+4. **Check conditional edge**: Did it go to `search` or `answer_direct`?
+
+**Pro tip**: Run the same question with different routing logic to compare.
+
+---
+
+### Common Routing Mistakes
+
+**Mistake 1: Too aggressive routing**
+```python
+# ❌ Everything triggers search
+needs_search = "kubernetes" in question  # Too broad!
+```
+
+**Fix**: Be specific about what needs search.
+
+**Mistake 2: Case sensitivity**
+```python
+# ❌ Won't match "TROUBLESHOOT"
+if "troubleshoot" in question:
+```
+
+**Fix**: `question.lower()`
+
+**Mistake 3: Typos break routing**
+```python
+# ❌ User types "trobbleshoot"
+if "troubleshoot" in question:
+```
+
+**Fix**: Use fuzzy matching or multiple spellings.
+
+---
+
+### Testing Routing Logic
+
+**Create test cases**:
+```python
+test_cases = [
+    ("What is a pod?", False),  # Should NOT search
+    ("How to debug CrashLoopBackOff?", True),  # Should search
+    ("Explain deployments", False),
+    ("Pod keeps restarting", True),
+]
+
+for question, expected_search in test_cases:
+    state = {"question": question}
+    result = route_question(state)
+
+    if result["needs_search"] != expected_search:
+        print(f"❌ FAIL: {question}")
+        print(f"   Expected: {expected_search}, Got: {result['needs_search']}")
+    else:
+        print(f"✅ PASS: {question}")
+```
+
+**Run these before every commit!**
+
+---
+
+## ⚡ Performance Considerations
+
+Speed and cost matter in production.
+
+### Tool Call Overhead
+
+**Timing breakdown**:
+```
+Simple question (no search):
+- Route: ~5ms
+- Answer directly: ~10ms
+- Total: ~15ms ✅ Fast!
+
+Complex question (with search):
+- Route: ~5ms
+- Search (Tavily): ~1500ms 🐌
+- LLM answer: ~800ms
+- Total: ~2305ms
+```
+
+**Insight**: Search adds ~2 seconds. Design UX accordingly (show loading spinner).
+
+---
+
+### API Rate Limits
+
+**Know your limits**:
+
+| Service | Free Tier | Rate Limit |
+|---------|-----------|------------|
+| **Tavily** | 1,000 searches/month | ~33/day |
+| **OpenAI (GPT-4o-mini)** | Pay-as-you-go | 500 RPM |
+| **OpenAI (GPT-4)** | Pay-as-you-go | 10,000 RPM |
+
+**What happens when you hit limits**:
+- Tavily: HTTP 429 error
+- OpenAI: RateLimitError exception
+
+**Solution**: Implement backoff (covered in Section 80).
+
+---
+
+### Caching Strategies
+
+**Cache search results** (you'll implement this in Section 50):
+
+```python
+search_cache = {}
+
+def search_with_cache(query):
+    if query in search_cache:
+        print("💾 Using cached result")
+        return search_cache[query]
+
+    result = tavily_search(query)
+    search_cache[query] = result
+    return result
+```
+
+**Savings**: If 20% of questions repeat, save 20% of searches!
+
+---
+
+### Cost Optimization
+
+**Monthly cost estimate** (1,000 queries):
+
+```
+Routing (keyword): $0 ✅
+or
+Routing (LLM): ~$0.15 (gpt-4o-mini)
+
+Search (50% of questions): $0.50 (500 searches × $1/1K)
+
+Answers (LLM): ~$1.50 (1K answers × ~500 tokens × $0.15/1M)
+
+Total: ~$2/month for 1,000 queries ✅ Cheap!
+```
+
+**Optimization tips**:
+1. Use keyword routing (free)
+2. Use GPT-4o-mini not GPT-4 (10x cheaper)
+3. Cache frequent questions
+4. Reduce search results: `max_results=3` instead of `5`
+
+---
+
+## 🚀 Advanced Exercise: Custom Routing
+
+**Challenge**: Implement a three-way router.
+
+### Requirements
+
+Instead of binary (search/direct), route to:
+1. **Direct answer**: Basic questions
+2. **Search docs**: Technical questions
+3. **Ask human**: Dangerous operations
+
+### Implementation
+
+```python
+from typing import Literal
+
+def route_three_way(state: AgentState) -> Literal["direct", "search", "human"]:
+    """Three-way routing logic."""
+    question = state["question"].lower()
+
+    # Dangerous operations need human approval
+    dangerous = ["delete", "remove", "destroy", "terminate"]
+    if any(word in question for word in dangerous):
+        return "human"
+
+    # Complex technical questions need docs
+    complex = ["troubleshoot", "debug", "error", "failed"]
+    if any(word in question for word in complex):
+        return "search"
+
+    # Everything else: direct answer
+    return "direct"
+
+# Update your graph:
+graph.add_conditional_edges(
+    "route",
+    route_three_way,
+    {
+        "direct": "answer_direct",
+        "search": "search",
+        "human": "ask_human_approval"  # You'll build this in Section 70!
+    }
+)
+```
+
+### Test Cases
+
+```python
+assert route_three_way({"question": "What is a pod?"}) == "direct"
+assert route_three_way({"question": "Pod keeps crashing"}) == "search"
+assert route_three_way({"question": "Delete all pods"}) == "human"
+```
+
+### Bonus Challenges
+
+1. **LLM routing**: Use GPT-4o-mini to classify questions into 3 categories
+2. **Confidence scores**: Return routing confidence (0-100%)
+3. **Fallback chain**: Try direct → search → human if still unsure
+4. **A/B testing**: Compare keyword vs LLM routing accuracy
+
+---
+
 ## What's Next?
 
 In **Section 40**, we'll add:
