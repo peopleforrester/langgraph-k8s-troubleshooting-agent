@@ -168,11 +168,25 @@ route → (search → answer) OR (direct) → validate
 
 ## Testing
 
+**Run Section 40 Tests:**
+
 ```bash
-PYTHONPATH=. .venv/bin/python -m unittest tests.test_section_40 -v
+# From project root
+python -m unittest tests.test_section_40 -v
+
+# Or with uv
+uv run python -m unittest tests.test_section_40 -v
 ```
 
-All 11 tests should pass.
+**What These Tests Validate:**
+- ✅ State reducers correctly append validation attempts
+- ✅ Validation logic identifies good vs poor answers
+- ✅ Refinement loop improves answers
+- ✅ Max retry limit prevents infinite loops
+- ✅ Graph compiles with cycles
+- ✅ Should_retry routing works correctly
+
+**Expected**: All 11 tests pass. See `tests/README.md` for debugging help.
 
 ## Success Criteria
 

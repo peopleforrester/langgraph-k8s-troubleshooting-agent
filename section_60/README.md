@@ -198,11 +198,25 @@ app.invoke({**state_a.values, "question": "How do I scale it?"}, config_a)
 
 ## Testing
 
+**Run Section 60 Tests:**
+
 ```bash
-PYTHONPATH=. .venv/bin/python -m unittest tests.test_section_60 -v
+# From project root
+python -m unittest tests.test_section_60 -v
+
+# Or with uv
+uv run python -m unittest tests.test_section_60 -v
 ```
 
-All 10 tests should pass.
+**What These Tests Validate:**
+- ✅ MemorySaver checkpointer configured correctly
+- ✅ State persists across invocations
+- ✅ Thread-based sessions work independently
+- ✅ Conversation continuation from checkpoints
+- ✅ State history retrieval functions
+- ✅ LangSmith integration handles gracefully
+
+**Expected**: All 10 tests pass. See `tests/README.md` for debugging help.
 
 ## Success Criteria
 

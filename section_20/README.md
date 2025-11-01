@@ -445,12 +445,45 @@ for question in test_questions:
 
 ### Automated Testing
 
-Run the test suite:
+**Run Section 20 Tests:**
 
 ```bash
 # From project root
-PYTHONPATH=. .venv/bin/python -m unittest tests.test_section_20 -v
+python -m unittest tests.test_section_20 -v
+
+# Or with uv
+uv run python -m unittest tests.test_section_20 -v
 ```
+
+**Expected Output:**
+```
+test_agent_state_structure ... ok
+test_answer_k8s_question_deployment ... ok
+test_answer_k8s_question_pod ... ok
+test_answer_k8s_question_service ... ok
+test_answer_k8s_question_unknown ... ok
+test_create_graph_function_exists ... ok
+test_graph_compiles ... ok
+test_graph_execution_deployment_question ... ok
+test_graph_execution_pod_question ... ok
+test_graph_execution_service_question ... ok
+----------------------------------------------------------------------
+Ran 10 tests in 0.5s
+
+OK
+```
+
+**What These Tests Validate:**
+- ✅ `AgentState` has correct structure
+- ✅ `answer_k8s_question()` handles different K8s concepts
+- ✅ `create_graph()` exists and returns compiled graph
+- ✅ Graph executes successfully end-to-end
+- ✅ Fallback responses for unknown questions
+
+**If tests fail**, see:
+- Error messages for specific issues
+- `tests/README.md` for debugging guide
+- `solution/agent.py` for reference implementation
 
 All 10 tests should pass when your implementation is correct.
 

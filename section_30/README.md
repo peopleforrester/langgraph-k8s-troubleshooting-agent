@@ -253,10 +253,47 @@ Test with:
 
 ### Automated Testing
 
+**Run Section 30 Tests:**
+
 ```bash
 # From project root
-PYTHONPATH=. .venv/bin/python -m unittest tests.test_section_30 -v
+python -m unittest tests.test_section_30 -v
+
+# Or with uv
+uv run python -m unittest tests.test_section_30 -v
 ```
+
+**Expected Output:**
+```
+test_agent_state_structure ... ok
+test_answer_directly ... ok
+test_answer_with_search ... ok
+test_create_graph_function_exists ... ok
+test_graph_compiles ... ok
+test_graph_execution_direct_path ... ok
+test_graph_execution_search_path ... ok
+test_route_decision_function ... ok
+test_route_question_complex ... ok
+test_route_question_simple ... ok
+test_search_k8s_docs ... ok
+----------------------------------------------------------------------
+Ran 11 tests in 1.2s
+
+OK
+```
+
+**What These Tests Validate:**
+- ✅ Extended `AgentState` with routing fields
+- ✅ Routing logic correctly categorizes questions
+- ✅ Search functionality integrates properly
+- ✅ LLM generates answers from search results
+- ✅ Both execution paths (direct and search) work
+- ✅ Graph compiles with conditional edges
+
+**If tests fail**, see:
+- Error messages for specific issues
+- `tests/README.md` for debugging guide
+- `solution/agent.py` for reference implementation
 
 All 11 tests should pass.
 

@@ -284,11 +284,26 @@ result2 = app.invoke(None, config)
 
 ## Testing
 
+**Run Section 70 Tests:**
+
 ```bash
-PYTHONPATH=. .venv/bin/python -m unittest tests.test_section_70 -v
+# From project root
+python -m unittest tests.test_section_70 -v
+
+# Or with uv
+uv run python -m unittest tests.test_section_70 -v
 ```
 
-All 10 tests should pass.
+**What These Tests Validate:**
+- ✅ State includes requires_approval field
+- ✅ Graph compiles with interrupt_before parameter
+- ✅ Interrupts pause execution correctly
+- ✅ State can be inspected during interrupts
+- ✅ State updates persist through interrupts
+- ✅ Execution resumes properly after approval
+- ✅ Rejection workflows handle correctly
+
+**Expected**: All 10 tests pass. See `tests/README.md` for debugging help.
 
 ## Success Criteria
 

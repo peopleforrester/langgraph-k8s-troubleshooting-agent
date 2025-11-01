@@ -449,6 +449,33 @@ Validation loop runs exactly 3 times, even for perfect answers.
 
 ---
 
+## Testing
+
+**Run Section 80 Tests:**
+
+```bash
+# From project root
+python -m unittest tests.test_section_80 -v
+
+# Or with uv
+uv run python -m unittest tests.test_section_80 -v
+```
+
+**What These Tests Validate:**
+- ✅ Production error handling mechanisms
+- ✅ Input validation and sanitization
+- ✅ Retry logic with exponential backoff
+- ✅ Safe execution with error boundaries
+- ✅ Performance metrics tracking
+- ✅ Logging configuration
+- ✅ Production-ready graph compilation
+
+**Expected**: All 18 tests pass. See `tests/README.md` for debugging help.
+
+**Note**: Section 80 tests validate production-ready patterns including error handling, validation, and safety mechanisms that ensure your agent is ready for real-world deployment.
+
+---
+
 ## Final Project: Your Debugging Portfolio
 
 **Goal:** Demonstrate mastery of all debugging tools

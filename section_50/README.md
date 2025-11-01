@@ -254,11 +254,24 @@ for question in questions:
 
 ## Testing
 
+**Run Section 50 Tests:**
+
 ```bash
-PYTHONPATH=. .venv/bin/python -m unittest tests.test_section_50 -v
+# From project root
+python -m unittest tests.test_section_50 -v
+
+# Or with uv
+uv run python -m unittest tests.test_section_50 -v
 ```
 
-All 9 tests should pass.
+**What These Tests Validate:**
+- ✅ `add_messages` reducer maintains conversation history
+- ✅ Token counting accurately tracks usage
+- ✅ Context management prevents overflow
+- ✅ Multi-turn conversations maintain context
+- ✅ Streaming works with state updates
+
+**Expected**: All 10 tests pass. See `tests/README.md` for debugging help.
 
 ## Success Criteria
 
