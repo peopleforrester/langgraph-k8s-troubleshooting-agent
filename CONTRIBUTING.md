@@ -71,6 +71,49 @@ python -m unittest discover -s tests
 - Update section READMEs for section-specific changes
 - Keep ABOUTME comments at the top of files
 
+### Terminology Standards
+
+**Consistent terminology is critical for educational content.** Follow these guidelines:
+
+**Required Reading:**
+- `section_10/README.md` - Student-facing terminology guide
+- `docs/terminology-standards.md` - Editorial standards and rules
+
+**Key Rules:**
+
+1. **Capitalize properly:**
+   - "LangGraph" (not "langgraph" or "Langgraph")
+   - "LangSmith" (not "langsmith")
+   - "Studio" (after first mention of "LangGraph Studio")
+   - "Section 20" (not "section 20")
+
+2. **Use acronyms consistently:**
+   - HITL (all caps, not "hitl" or "Hitl")
+   - API, LLM, CNCF (all caps)
+   - K8s (prefer over "Kubernetes")
+
+3. **Concept vs code distinction:**
+   - Prose: "The Node function processes State"
+   - Code: `def search_node(state):`
+
+4. **Progressive disclosure:**
+   - First mention: "LangGraph Studio is a debugging tool..."
+   - Later: "Studio shows execution flow..."
+
+5. **Check before submitting:**
+   - Run terminology audit from `docs/terminology-standards.md`
+   - Verify Section/section capitalization
+   - Check LangGraph/LangSmith casing
+   - Confirm HITL is all-caps
+
+**Common mistakes to avoid:**
+- ❌ "langgraph" in prose → ✅ "LangGraph"
+- ❌ "section 20" → ✅ "Section 20"
+- ❌ "hitl" → ✅ "HITL"
+- ❌ "node" as concept → ✅ "Node"
+
+See `docs/terminology-standards.md` for complete reference including find/replace patterns and context-specific rules.
+
 ### Commit Messages
 - Use clear, descriptive commit messages
 - Start with a verb (Add, Fix, Update, Remove)
