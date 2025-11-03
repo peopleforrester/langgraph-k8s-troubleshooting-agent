@@ -60,6 +60,22 @@
 - Understanding of conversation memory
 - API keys configured
 
+### Building On Previous Sections
+
+This section adds persistence and production observability. You should understand:
+
+- **Conversation memory** (Section 50) - Checkpointing persists message history across sessions
+- **State Reducers** (Section 40) - Checkpointer saves all state including reducer fields
+- **Graph compilation** (Section 20) - We add checkpointer parameter: `compile(checkpointer=...)`
+
+**New in this section:**
+- Checkpointing for session persistence
+- Thread IDs for multi-user support
+- LangSmith for production tracing
+- Resuming conversations across restarts
+
+💡 **Why this matters**: Section 50 added memory within a session. Now we persist that memory across sessions and track everything in production.
+
 ## Key New Concepts
 
 ### Checkpointing

@@ -50,6 +50,22 @@ Your agent is becoming conversational and production-ready.
 - Understanding of state reducers
 - API keys configured
 
+### Building On Previous Sections
+
+This section adds conversation memory and real-time UX. You should understand:
+
+- **State Reducers** (Section 40) - We'll use `add_messages` reducer for conversation history
+- **Node functions** (Section 20) - You'll modify nodes to maintain message context
+- **State schema** (Section 20) - We'll add a `messages` field with reducer
+
+**New in this section:**
+- Conversation memory with message history
+- Streaming responses for better UX
+- Multi-turn conversation context
+- Real-time, progressive output
+
+💡 **Concept progression**: Section 40 taught Reducers for lists. Now we apply that to message history for conversations.
+
 ## Key New Concepts
 
 ### Conversation Memory with `add_messages`

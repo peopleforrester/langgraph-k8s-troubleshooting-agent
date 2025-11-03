@@ -33,6 +33,33 @@ You've built a sophisticated K8s Troubleshooting Agent through 7 sections. You'v
 
 ---
 
+## Prerequisites
+
+- Completed Sections 20-70 (all previous sections)
+- Agent is fully functional with all features
+- Comfortable with Studio (Section 40) and LangSmith (Section 60)
+
+### Building On All Previous Sections
+
+This is the capstone section that ties everything together. You've built:
+
+- **Graph Foundation** (Section 20) - Basic StateGraph structure
+- **Smart Routing** (Section 30) - Conditional logic and tool integration
+- **Self-Correction** (Section 40) - Reducers and validation loops + Studio debugging
+- **Memory & UX** (Section 50) - Conversation history and streaming
+- **Persistence** (Section 60) - Checkpointing and LangSmith tracing
+- **Human Oversight** (Section 70) - HITL patterns with interrupts
+
+**New in this section:**
+- Advanced Studio debugging techniques (comparative debugging, state mutation tracking)
+- Production trace analysis with LangSmith (performance, costs, errors)
+- Combining tools for complete debugging workflows
+- Real-world optimization strategies
+
+💡 **This is where it all comes together**: You've learned each tool individually. Now you'll master using them in combination to build, debug, and optimize production AI agents.
+
+---
+
 ## Part 1: LangGraph Studio Deep Dive (60%)
 
 ### Advanced Studio Techniques

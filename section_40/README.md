@@ -51,6 +51,21 @@ This is your debugging superpower.
 - Understanding of conditional edges
 - API keys configured
 
+### Building On Previous Sections
+
+This section introduces advanced state management patterns. You should understand:
+
+- **State schema and updates** (Section 20) - We'll use Reducers for advanced updates
+- **Conditional routing** (Section 30) - We'll create validation loops with cycles
+- **Node functions** (Section 20) - You'll write validation and refinement nodes
+
+**New in this section:**
+- State Reducers (for lists, counters, complex updates)
+- Iterative loops and cycles (validation → refine → validate)
+- LangGraph Studio for interactive debugging
+
+💡 **Quick review**: Section 20 covered basic state, Section 30 added routing. Now we add self-correction loops.
+
 ## Key New Concepts
 
 ### State Reducers

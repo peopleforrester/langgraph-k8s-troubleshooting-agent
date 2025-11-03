@@ -68,6 +68,22 @@ Your agent is now supervised, safe, and interactive.
 - Understanding of checkpointing and persistence
 - API keys configured
 
+### Building On Previous Sections
+
+This section adds human oversight to automated workflows. You should understand:
+
+- **Checkpointing** (Section 60) - HITL requires checkpointing to pause and resume execution
+- **Thread IDs** (Section 60) - Each user approval session needs its own thread
+- **Graph execution flow** (Section 20) - We'll add interrupt points before sensitive operations
+
+**New in this section:**
+- Human-in-the-Loop (HITL) patterns
+- Interrupts for pausing execution
+- State inspection and modification
+- Approval workflows for high-stakes actions
+
+💡 **Critical connection**: Checkpointing (Section 60) enables HITL. Without persistence, we couldn't pause and resume execution.
+
 ## Key New Concepts
 
 ### Human-in-the-Loop (HITL)
