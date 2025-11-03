@@ -66,6 +66,130 @@ By the end of this section, you will:
 
 ---
 
+## 📖 Course Terminology Guide
+
+This course uses specific terminology consistently throughout. Familiarize yourself with these terms:
+
+### Core LangGraph Concepts
+
+**StateGraph**
+- The main graph construction class in LangGraph
+- Defines nodes, edges, and conditional routing logic
+- Think of it as the blueprint for your agent
+- Usage: `graph = StateGraph(AgentState)`
+
+**Node**
+- A function that performs an operation and updates state
+- Each node receives state and returns updates
+- Represents a discrete step in your agent's workflow
+- Example: `search_node`, `answer_node`, `validate_node`
+
+**Edge**
+- A connection between nodes that determines execution flow
+- Types: normal edges (always follow), conditional edges (branch based on logic)
+- Usage: `graph.add_edge("node_a", "node_b")`
+
+**State**
+- A TypedDict that holds all data flowing through the graph
+- Updated by each node as the graph executes
+- Contains questions, answers, search results, metadata, etc.
+- Usage: `class AgentState(TypedDict): ...`
+
+**Reducer**
+- A function that combines old and new values for a state field
+- Default is "overwrite" - new value replaces old
+- Common use: `operator.add` to append to lists
+- Example: `messages: Annotated[list, operator.add]`
+
+### Tools and Debugging
+
+**LangGraph Studio** (also referred to as **Studio**)
+- Local web-based debugging tool for LangGraph applications
+- Visualizes graph structure and execution flow
+- Allows step-through debugging and state inspection
+- Run with: `langgraph dev`
+- Access at: `http://localhost:8000`
+- Introduced in: Section 40
+
+**LangSmith**
+- Cloud-based observability and tracing platform by LangChain
+- Tracks all agent executions in production
+- Provides analytics, debugging, and performance monitoring
+- Access at: `https://smith.langchain.com`
+- Introduced in: Section 60
+
+### Advanced Patterns
+
+**Checkpointer** (also **Checkpoint**)
+- A persistence mechanism that saves graph state between runs
+- Enables resuming conversations and time-travel debugging
+- Types: `MemorySaver` (in-memory), `SqliteSaver` (disk-based)
+- Usage: `app = graph.compile(checkpointer=MemorySaver())`
+- Introduced in: Section 60
+
+**HITL** (Human-in-the-Loop)
+- Pattern where agent pauses for human approval before continuing
+- Uses `interrupt` to pause execution
+- Human reviews state, approves/modifies, then resumes
+- Critical for high-stakes operations (deletions, expensive API calls)
+- Introduced in: Section 70
+
+**Thread ID**
+- Unique identifier for a conversation session
+- Used with checkpointing to maintain separate conversations
+- Format: `{"configurable": {"thread_id": "user-123"}}`
+- Allows same agent to handle multiple users independently
+
+### API and Integration Terms
+
+**LLM** (Large Language Model)
+- AI models like GPT-4, Claude, Gemini
+- We primarily use OpenAI's GPT-4o-mini
+- Generates natural language answers from prompts
+
+**Tool**
+- External service or function the agent can call
+- Examples: web search (Tavily), database queries, calculators
+- Integrated via LangChain's tool interface
+- Introduced in: Section 30
+
+**Streaming**
+- Technique to send responses progressively (word-by-word)
+- Improves user experience for long responses
+- Uses `stream()` instead of `invoke()`
+- Introduced in: Section 50
+
+### Common Abbreviations
+
+- **K8s**: Kubernetes (K + 8 letters + s)
+- **CNCF**: Cloud Native Computing Foundation
+- **API**: Application Programming Interface
+- **CLI**: Command Line Interface
+- **UX**: User Experience
+- **HITL**: Human-in-the-Loop
+- **LLM**: Large Language Model
+
+### Usage Conventions in This Course
+
+**"Studio" vs "LangGraph Studio"**
+- We use "Studio" as shorthand once introduced
+- First mention in each section uses full name "LangGraph Studio"
+
+**"Checkpointer" vs "Checkpoint"**
+- **Checkpointer**: The class/object that handles persistence (e.g., `MemorySaver`)
+- **Checkpoint**: A saved snapshot of state at a point in time
+
+**"Node function" vs "Node"**
+- Used interchangeably
+- Both refer to the Python function that defines a node's behavior
+
+**"Graph" vs "StateGraph" vs "Agent"**
+- **StateGraph**: The class used to build the graph
+- **Graph**: The abstract concept or compiled application
+- **Agent**: The complete system (graph + tools + LLM + logic)
+
+---
+
 ## ✅ Prerequisites Check: Are You Ready?
 
 ### Required Knowledge
