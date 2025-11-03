@@ -48,6 +48,22 @@ Upgrade the K8s Troubleshooter from Section 20 to intelligently decide when to s
 - API keys for OpenAI and Tavily (see `docs/setup-guide.md`)
 - Updated `.env` file with API keys
 
+### Building On Section 20
+
+This section extends concepts from Section 20. You should be comfortable with:
+
+- **StateGraph construction** (Section 20) - We'll add conditional edges to your graph
+- **Node functions** (Section 20) - You'll write new nodes for routing and searching
+- **State schema with TypedDict** (Section 20) - We'll add new fields like `needs_search` and `search_results`
+- **Graph compilation and invocation** (Section 20) - Same pattern, more complex graph
+
+**New in this section:**
+- Conditional routing (graphs can branch!)
+- External tool integration (Tavily search)
+- LLM integration via LangChain (ChatOpenAI)
+
+💡 **If Section 20 concepts aren't clear**, review `section_20/README.md` before continuing.
+
 ## Getting Started
 
 ### 1. Set Up API Keys
