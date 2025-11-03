@@ -708,6 +708,52 @@ In Section 20, you'll build your first LangGraph application: a simple K8s Q&A a
 
 ---
 
+## 🗺️ Concept Reference Map
+
+As you progress through the course, you'll encounter advanced concepts. Here's where to find them:
+
+### Core Concepts
+
+| Concept | Introduced In | Description |
+|---------|---------------|-------------|
+| **StateGraph & Nodes** | Section 20 | Foundation: building your first graph |
+| **Conditional Routing** | Section 30 | Branching logic and decision-making |
+| **External Tools** | Section 30 | Integrating web search (Tavily) |
+| **State Reducers** | Section 40 | Advanced state management for lists/history |
+| **Validation Loops** | Section 40 | Self-correction and iterative refinement |
+| **Conversation Memory** | Section 50 | Maintaining context across messages |
+| **Streaming Responses** | Section 50 | Real-time, progressive output |
+| **Checkpointing** | Section 60 | Persisting state between sessions |
+| **Session Management** | Section 60 | Handling multiple users/conversations |
+| **Interrupts (HITL)** | Section 70 | Pausing for human approval |
+| **Resume Patterns** | Section 70 | Continuing after human input |
+| **Production Patterns** | Section 80 | Error handling, monitoring, optimization |
+
+### Debugging & Observability Tools
+
+| Tool | Introduced In | Use Case |
+|------|---------------|----------|
+| **Graph Visualization** | Section 20 | See graph structure as PNG |
+| **LangGraph Studio** | Section 40 | Interactive debugging during development |
+| **LangSmith Tracing** | Section 60 | Production monitoring and analytics |
+| **Trace Analysis** | Section 80 | Performance optimization and debugging |
+
+### Quick Navigation
+
+**Looking for something specific?**
+
+- **"How do I debug my graph?"** → Section 40 (LangGraph Studio)
+- **"How do I save conversation history?"** → Section 60 (Checkpointing)
+- **"How do I stream responses?"** → Section 50 (Streaming)
+- **"How do I pause for user input?"** → Section 70 (Interrupts/HITL)
+- **"How do I handle lists in state?"** → Section 40 (Reducers)
+- **"How do I make my agent choose paths?"** → Section 30 (Conditional routing)
+- **"How do I track my agent in production?"** → Section 60 (LangSmith)
+
+**Pro tip:** Complete sections sequentially! Each builds on previous concepts.
+
+---
+
 ## 📚 Additional Reading (Optional)
 
 **Before Section 20:**
