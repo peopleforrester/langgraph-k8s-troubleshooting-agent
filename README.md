@@ -69,6 +69,45 @@ cd section_80/solution
 python agent.py
 ```
 
+## 👋 First Time Here?
+
+Choose your path based on your goals:
+
+### 🎓 **New to LangGraph? Start Here:**
+
+Follow this three-step journey:
+
+- [ ] **Step 1**: Read the overview above (5 min)
+  - Understand what you'll build and why
+  - See the technology stack
+  - Review the architecture diagram
+
+- [ ] **Step 2**: Complete Section 10 setup (30 min)
+  - Navigate to `section_10/README.md`
+  - Follow environment setup instructions
+  - Run the verification script to confirm readiness
+
+- [ ] **Step 3**: Build your first agent in Section 20 (2-3 hours)
+  - Navigate to `section_20/README.md`
+  - Follow the hands-on tutorial
+  - Run tests to verify your implementation
+
+**Then**: Progress through Sections 30-80 sequentially, building new features each time.
+
+### 🔄 **Returning Student? Pick Up Where You Left Off:**
+
+- [ ] Review the section you're currently on
+- [ ] Check the `📖 Learning Path` below to see what's next
+- [ ] Run section-specific tests to verify your code: `python -m unittest tests.test_section_XX -v`
+- [ ] Reference `tests/README.md` for testing guidance
+
+### 👨‍🏫 **Instructor or Exploring the Codebase?**
+
+- [ ] Review `docs/curriculum-outline.md` for complete teaching plan
+- [ ] Check `docs/assessment-rubric.md` for grading criteria
+- [ ] Explore `section_80/solution/` to see the final production-ready agent
+- [ ] Use git branches to navigate between section checkpoints
+
 ## 📖 Learning Path
 
 ### For Students
