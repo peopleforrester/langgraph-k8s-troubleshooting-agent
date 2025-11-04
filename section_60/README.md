@@ -44,6 +44,21 @@
 
 **From here forward:** All subsequent sections use LangSmith. It's no longer optional—it's how professional agents are built.
 
+## 📍 Your Learning Journey
+
+```
+✅ Section 10: Setup & Foundation
+✅ Section 20: Foundation
+✅ Section 30: Routing & Tools
+✅ Section 40: Self-Correction
+✅ Section 50: Memory & Streaming
+👉 Section 60: Persistence (You are here!)
+⏭️ Section 70: Human-in-the-Loop
+⏭️ Section 80: Production Mastery
+```
+
+**Progress**: 🟩🟩🟩🟩🟩⬜⬜⬜ (5/8 sections complete)
+
 ## What You'll Build
 
 **K8s Troubleshooter v0.5** - A persistent agent that:

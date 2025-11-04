@@ -36,6 +36,21 @@
 
 This is your debugging superpower.
 
+## 📍 Your Learning Journey
+
+```
+✅ Section 10: Setup & Foundation
+✅ Section 20: Foundation
+✅ Section 30: Routing & Tools
+👉 Section 40: Self-Correction (You are here!)
+⏭️ Section 50: Memory & Streaming
+⏭️ Section 60: Persistence
+⏭️ Section 70: Human-in-the-Loop
+⏭️ Section 80: Production Mastery
+```
+
+**Progress**: 🟩🟩🟩⬜⬜⬜⬜⬜ (3/8 sections complete)
+
 ## What You'll Build
 
 **K8s Troubleshooter v0.3** - A self-correcting agent that:

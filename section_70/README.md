@@ -51,6 +51,21 @@ This section adds **human oversight** with interrupts:
 
 Your agent is now supervised, safe, and interactive.
 
+## 📍 Your Learning Journey
+
+```
+✅ Section 10: Setup & Foundation
+✅ Section 20: Foundation
+✅ Section 30: Routing & Tools
+✅ Section 40: Self-Correction
+✅ Section 50: Memory & Streaming
+✅ Section 60: Persistence
+👉 Section 70: Human-in-the-Loop (You are here!)
+⏭️ Section 80: Production Mastery
+```
+
+**Progress**: 🟩🟩🟩🟩🟩🟩⬜⬜ (6/8 sections complete)
+
 ## What You'll Build
 
 **K8s Troubleshooter v0.6** - An interactive agent that:

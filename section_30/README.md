@@ -29,6 +29,21 @@ By the end of this section, you will be able to:
 
 Your agent just leveled up.
 
+## 📍 Your Learning Journey
+
+```
+✅ Section 10: Setup & Foundation
+✅ Section 20: Foundation
+👉 Section 30: Routing & Tools (You are here!)
+⏭️ Section 40: Self-Correction
+⏭️ Section 50: Memory & Streaming
+⏭️ Section 60: Persistence
+⏭️ Section 70: Human-in-the-Loop
+⏭️ Section 80: Production Mastery
+```
+
+**Progress**: 🟩🟩⬜⬜⬜⬜⬜⬜ (2/8 sections complete)
+
 ## The Challenge
 
 Upgrade the K8s Troubleshooter from Section 20 to intelligently decide when to search documentation vs. answer directly, and use an LLM to generate contextual answers from search results.

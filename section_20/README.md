@@ -29,6 +29,21 @@ Welcome to your first build! In Section 10, you set up your environment and lear
 
 **Start simple.** This foundation is critical for everything that follows.
 
+## 📍 Your Learning Journey
+
+```
+✅ Section 10: Setup & Foundation
+👉 Section 20: Foundation (You are here!)
+⏭️ Section 30: Routing & Tools
+⏭️ Section 40: Self-Correction
+⏭️ Section 50: Memory & Streaming
+⏭️ Section 60: Persistence
+⏭️ Section 70: Human-in-the-Loop
+⏭️ Section 80: Production Mastery
+```
+
+**Progress**: 🟩⬜⬜⬜⬜⬜⬜⬜ (1/8 sections complete)
+
 ## The Challenge
 
 Build a basic Kubernetes troubleshooting assistant that can answer simple questions about K8s concepts using hardcoded responses.
