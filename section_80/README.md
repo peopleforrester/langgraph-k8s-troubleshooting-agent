@@ -330,6 +330,94 @@ Clear visual proof reducer is working!
 | Testing fix | Studio | Fast iteration |
 | Verifying deployment | LangSmith | Real user data |
 
+### Observability Decision Tree
+
+**Quick Guide: "Which tool should I use right now?"**
+
+```
+START: What are you trying to do?
+│
+├─ 🎨 Design/Plan
+│  ├─ "I want to see my graph structure"
+│  │  └─ ✅ USE: Visualization (graph.get_graph().draw_mermaid_png())
+│  │
+│  └─ "I'm planning a new feature"
+│     └─ ✅ USE: Visualization → Studio (prototype and test)
+│
+├─ 💻 Development/Testing
+│  ├─ "I'm building a new feature"
+│  │  └─ ✅ USE: Studio (interactive development with hot reload)
+│  │
+│  ├─ "Something's not working as expected"
+│  │  └─ ✅ USE: Studio (step through, inspect state at each node)
+│  │
+│  ├─ "I need to test a fix quickly"
+│  │  └─ ✅ USE: Studio (fast iteration cycle)
+│  │
+│  └─ "I want to debug state changes"
+│     └─ ✅ USE: Studio (state diff view, breakpoints)
+│
+├─ 🚀 Production Issues
+│  ├─ "User reported an error"
+│  │  └─ ✅ USE: LangSmith (find trace, analyze what happened)
+│  │
+│  ├─ "Agent is slow/timing out"
+│  │  └─ ✅ USE: LangSmith (analyze duration, find bottleneck)
+│  │
+│  ├─ "Costs are too high"
+│  │  └─ ✅ USE: LangSmith (token usage dashboard, optimize expensive queries)
+│  │
+│  └─ "Errors spiking in production"
+│     └─ ✅ USE: LangSmith (filter by errors, group by type, find pattern)
+│
+├─ 🔍 Analysis/Optimization
+│  ├─ "How are users actually using my agent?"
+│  │  └─ ✅ USE: LangSmith (aggregate traces, user behavior analysis)
+│  │
+│  ├─ "Which queries are slowest?"
+│  │  └─ ✅ USE: LangSmith (sort by duration, p95/p99 latencies)
+│  │
+│  └─ "Is my recent change improving performance?"
+│     └─ ✅ USE: LangSmith (before/after comparison, A/B testing with metadata)
+│
+└─ 🔄 Complete Workflow
+   └─ "Detect → Investigate → Fix → Deploy"
+      └─ ✅ USE: LangSmith (detect) → Studio (fix) → LangSmith (verify)
+```
+
+**Decision Flowchart:**
+
+```
+                    ┌─────────────────┐
+                    │  Where are you? │
+                    └────────┬────────┘
+                             │
+              ┌──────────────┼──────────────┐
+              │                             │
+         ┌────▼────┐                   ┌────▼────┐
+         │ Local   │                   │Production│
+         │Development│                 │/Deployed │
+         └────┬────┘                   └────┬────┘
+              │                             │
+    ┌─────────┼─────────┐          ┌────────┼────────┐
+    │                   │          │                 │
+┌───▼───┐          ┌───▼───┐  ┌───▼────┐      ┌────▼─────┐
+│Design │          │Debug  │  │Monitor │      │Analyze   │
+│       │          │Test   │  │Errors  │      │Optimize  │
+└───┬───┘          └───┬───┘  └───┬────┘      └────┬─────┘
+    │                  │          │                 │
+    ▼                  ▼          ▼                 ▼
+Visualization       Studio    LangSmith        LangSmith
+graph.png          localhost   Traces          Analytics
+```
+
+**Pro Tips:**
+
+- **Studio is for "right now"** - Use when actively developing/debugging locally
+- **LangSmith is for "what happened"** - Use for historical analysis and production monitoring
+- **Start with Studio**, graduate to LangSmith when deploying
+- **Use both together**: Reproduce production issues (LangSmith) locally (Studio)
+
 ### The Complete Debugging Loop
 
 **1. Detect** (LangSmith)
