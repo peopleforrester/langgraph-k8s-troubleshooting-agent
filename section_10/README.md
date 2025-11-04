@@ -38,6 +38,49 @@ Over the next 8 sections, you'll build increasingly sophisticated versions of a 
 
 Each version builds on the last, introducing new LangGraph concepts progressively.
 
+### Your Learning Path Visualized
+
+```
+        🏁 START: Section 10 (Setup)
+                    │
+                    ▼
+        Section 20 ───► v0.1 Foundation
+             │           (StateGraph, Nodes, Edges)
+             │
+             ▼
+        Section 30 ───► v0.2 Intelligence
+             │           (Routing, Tools, LLM)
+             │
+             ▼
+        Section 40 ───► v0.3 Reliability
+             │           (Reducers, Loops, Studio 🔍)
+             │
+             ▼
+        Section 50 ───► v0.4 Conversation
+             │           (Memory, Streaming)
+             │
+             ▼
+        Section 60 ───► v0.5 Persistence
+             │           (Checkpointing, LangSmith 📊)
+             │
+             ▼
+        Section 70 ───► v0.6 Oversight
+             │           (HITL, Interrupts)
+             │
+             ▼
+        Section 80 ───► v1.0 Production ★
+             │           (Advanced Debugging, Optimization)
+             │
+             ▼
+        🎓 FINISH: Production-Ready Developer!
+```
+
+**Tools introduced along the way:**
+- 📸 Section 20: Graph Visualization
+- 🔍 Section 40: LangGraph Studio (interactive debugging)
+- 📊 Section 60: LangSmith (production tracing)
+- 🚀 Section 80: Advanced patterns and optimization
+
 ### Why LangGraph?
 
 Traditional LLM chains are **linear**: Input → LLM → Output. But real-world AI agents need:
