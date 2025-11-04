@@ -1,0 +1,94 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main, section-* ]
+  pull_request:
+    branches: [ main, section-* ]
+
+jobs:
+  test:
+    name: Test on Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.10', '3.11', '3.12', '3.13']
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v3
+      with:
+        enable-cache: true
+        cache-dependency-glob: "pyproject.toml"
+
+    - name: Install dependencies
+      run: |
+        uv pip install --system -e .
+
+    - name: Run tests
+      run: |
+        python -m unittest discover -s tests -v
+      env:
+        # Mock API keys for testing (not real keys)
+        OPENAI_API_KEY: sk-test-key-for-ci-testing-only
+        TAVILY_API_KEY: tvly-test-key-for-ci-testing-only
+        LANGCHAIN_TRACING_V2: false
+
+  lint:
+    name: Lint with flake8
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v3
+
+    - name: Install dependencies
+      run: |
+        uv pip install --system flake8
+
+    - name: Run flake8
+      run: |
+        flake8 section_*/solution/ section_*/starter/ tests/ --max-line-length=100 --ignore=E203,W503 --count --show-source --statistics
+
+  type-check:
+    name: Type check with mypy (optional)
+    runs-on: ubuntu-latest
+    continue-on-error: true  # Don't fail build if type checking fails
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v3
+
+    - name: Install dependencies
+      run: |
+        uv pip install --system -e .
+        uv pip install --system mypy types-requests
+
+    - name: Run mypy
+      run: |
+        mypy section_*/solution/ section_*/starter/ --ignore-missing-imports --no-strict-optional

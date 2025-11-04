@@ -1,5 +1,9 @@
 # LangGraph K8s Troubleshooting Agent
 
+![Tests](https://github.com/YOUR_USERNAME/langgraph-k8s-troubleshooting-agent/workflows/Tests/badge.svg)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+
 A progressive learning project that builds a production-ready Kubernetes troubleshooting agent using LangGraph. This repository accompanies a beginner-friendly curriculum (Sections 10-80) teaching LangGraph concepts through hands-on development.
 
 ## 🎯 What You'll Build
