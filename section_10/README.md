@@ -701,6 +701,7 @@ It searches official docs at kubernetes.io and CNCF project sites.
 
 ### Throughout Course:
 - **Documentation**: docs/ folder with guides
+- **Common Patterns Reference**: Quick reference for LangGraph patterns used throughout course ([docs/common-patterns.md](../docs/common-patterns.md))
 - **Troubleshooting**: Common issues and solutions
 - **Git branches**: section-XX-start and section-XX-complete
 
@@ -792,6 +793,7 @@ As you progress through the course, you'll encounter advanced concepts. Here's w
 - **"How do I handle lists in state?"** → Section 40 (Reducers)
 - **"How do I make my agent choose paths?"** → Section 30 (Conditional routing)
 - **"How do I track my agent in production?"** → Section 60 (LangSmith)
+- **"What are common patterns I'll use?"** → [Common Patterns Reference](../docs/common-patterns.md)
 
 **Pro tip:** Complete sections sequentially! Each builds on previous concepts.
 
