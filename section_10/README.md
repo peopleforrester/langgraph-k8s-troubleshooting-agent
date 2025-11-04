@@ -703,6 +703,7 @@ It searches official docs at kubernetes.io and CNCF project sites.
 - **Documentation**: docs/ folder with guides
 - **Common Patterns Reference**: Quick reference for LangGraph patterns used throughout course ([docs/common-patterns.md](../docs/common-patterns.md))
 - **Git Workflow Guide**: How to use branches, commit, and compare with solutions ([docs/git-workflow.md](../docs/git-workflow.md))
+- **FAQ**: Frequently asked questions covering installation, debugging, costs, and more ([docs/FAQ.md](../docs/FAQ.md))
 - **Troubleshooting**: Common issues and solutions
 - **Git branches**: section-XX-start and section-XX-complete
 
