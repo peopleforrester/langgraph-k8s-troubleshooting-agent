@@ -66,6 +66,14 @@ This section adds conversation memory and real-time UX. You should understand:
 
 💡 **Concept progression**: Section 40 taught Reducers for lists. Now we apply that to message history for conversations.
 
+---
+
+# Part 1: Conversation Memory & Context Management
+
+This part covers maintaining conversation history and managing token limits.
+
+---
+
 ## Key New Concepts
 
 ### Conversation Memory with `add_messages`
@@ -329,7 +337,15 @@ uv run python -m unittest tests.test_section_50 -v
 3. **Test with long conversations:**
    Create test cases with many messages to verify summarization triggers
 
-## Streaming for Responsive UX ⭐ CRITICAL
+---
+
+# Part 2: Streaming for Responsive UX
+
+This part covers basic streaming patterns for real-time, responsive user experience.
+
+---
+
+## Streaming Basics ⭐ CRITICAL
 
 **Duration**: 30 minutes
 **Importance**: Essential for production user experience
@@ -713,57 +729,20 @@ print(chunk, end="")  # ❌ Buffered
 - Ensure only one writer per node
 - Don't write from multiple threads
 
-### Streaming in Production
+### Production Streaming Patterns
 
-**Web Applications:**
+For production deployments, you'll need more advanced patterns like:
+- FastAPI with Server-Sent Events (SSE)
+- WebSocket streaming
+- Rich terminal interfaces
+- Error recovery strategies
+- Performance optimization
 
-```python
-# FastAPI example
-from fastapi import FastAPI
-from fastapi.responses import StreamingResponse
+**These production patterns are covered in Section 80** where you'll learn advanced debugging and deployment techniques.
 
-app = FastAPI()
+For now, focus on mastering the core streaming concepts above. They're sufficient for development and will prepare you for production patterns later.
 
-@app.post("/query")
-async def query_agent(question: str):
-    async def generate():
-        for event in agent_app.stream(
-            {"question": question},
-            stream_mode="updates"
-        ):
-            for node_name, output in event.items():
-                if "answer_chunk" in output:
-                    # Yield chunk for SSE (Server-Sent Events)
-                    yield f"data: {output['answer_chunk']}\n\n"
-
-    return StreamingResponse(generate(), media_type="text/event-stream")
-```
-
-**CLI Applications:**
-
-```python
-# Rich terminal output
-from rich.console import Console
-from rich.live import Live
-
-console = Console()
-
-with Live(console=console, refresh_per_second=10) as live:
-    status_text = ""
-    answer_text = ""
-
-    for event in app.stream(state, stream_mode="updates"):
-        for node, output in event.items():
-            if "status" in output:
-                status_text = output["status"]
-            if "answer_chunk" in output:
-                answer_text += output["answer_chunk"]
-
-            # Update display
-            live.update(f"{status_text}\n\n{answer_text}")
-```
-
-### Why This Matters
+### Why Streaming Matters
 
 Streaming transforms user experience from **"Is this broken?"** to **"This is working great!"**
 
@@ -777,22 +756,28 @@ Streaming transforms user experience from **"Is this broken?"** to **"This is wo
 
 ### Summary
 
-**What you learned:**
+**Part 1: Memory & Context - What you learned:**
+- Conversation memory with `add_messages` reducer
+- Token counting with tiktoken
+- Context management and summarization
+- Multi-turn conversation patterns
+
+**Part 2: Streaming Basics - What you learned:**
 - Why streaming is critical for UX
 - Token-by-token LLM streaming with `llm.stream()`
-- Custom progress updates with `StreamWriter`
-- Different stream modes and their use cases
-- Best practices for production streaming
-- Common issues and solutions
+- Basic progress updates with `StreamWriter`
+- Different stream modes (updates, messages, values)
+- Common streaming issues and solutions
 
-**Best practice going forward:**
-- Always stream LLM responses in production
-- Provide progress updates for long operations
-- Test streaming UX vs. blocking UX
+**Best practices:**
+- Always stream LLM responses for better UX
+- Monitor token usage to stay within limits
 - Use `flush=True` for real-time output
-- Handle errors gracefully in streams
+- Test multi-turn conversations thoroughly
 
-**Your agent now provides a professional, responsive experience! 🚀**
+**Your agent is now conversational and responsive! 🚀**
+
+**Next:** Section 60 adds persistence so conversations survive across sessions, and Section 80 covers advanced production streaming patterns.
 
 ## What's Next
 

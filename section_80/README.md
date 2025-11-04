@@ -564,6 +564,276 @@ Validation loop runs exactly 3 times, even for perfect answers.
 
 ---
 
+## Production Streaming Patterns
+
+In Section 50, you learned basic streaming concepts. Here are advanced patterns for production deployments.
+
+### Web Applications with FastAPI
+
+Stream responses using Server-Sent Events (SSE):
+
+```python
+from fastapi import FastAPI
+from fastapi.responses import StreamingResponse
+from langgraph.graph import StateGraph
+
+app = FastAPI()
+agent_app = StateGraph(...)  # Your compiled graph
+
+@app.post("/query")
+async def query_agent(question: str):
+    """Stream agent responses to web clients"""
+
+    async def generate():
+        """Generator for SSE streaming"""
+        try:
+            for event in agent_app.stream(
+                {"question": question},
+                stream_mode="updates",
+                config={"configurable": {"thread_id": "web-user"}}
+            ):
+                for node_name, output in event.items():
+                    # Stream answer chunks
+                    if "answer_chunk" in output:
+                        yield f"data: {output['answer_chunk']}\n\n"
+
+                    # Stream status updates
+                    if "status" in output:
+                        yield f"data: [STATUS] {output['status']}\n\n"
+
+        except Exception as e:
+            # Stream error to client
+            yield f"data: [ERROR] {str(e)}\n\n"
+
+    return StreamingResponse(
+        generate(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache",
+            "Connection": "keep-alive",
+        }
+    )
+```
+
+**Client-side (JavaScript):**
+
+```javascript
+const eventSource = new EventSource('/query?question=What+is+a+pod');
+
+eventSource.onmessage = (event) => {
+    if (event.data.startsWith('[STATUS]')) {
+        // Update status indicator
+        statusDiv.textContent = event.data.replace('[STATUS] ', '');
+    } else if (event.data.startsWith('[ERROR]')) {
+        // Handle error
+        console.error(event.data);
+        eventSource.close();
+    } else {
+        // Append answer chunk
+        answerDiv.textContent += event.data;
+    }
+};
+
+eventSource.onerror = () => {
+    eventSource.close();
+};
+```
+
+### Rich Terminal Interfaces
+
+For CLI applications, use Rich for sophisticated UI:
+
+```python
+from rich.console import Console
+from rich.live import Live
+from rich.panel import Panel
+from rich.progress import Progress, SpinnerColumn, TextColumn
+
+console = Console()
+
+def run_agent_with_rich_ui(question: str):
+    """Run agent with live-updating Rich UI"""
+
+    with Live(console=console, refresh_per_second=10) as live:
+        status_text = ""
+        answer_text = ""
+
+        for event in app.stream(
+            {"question": question},
+            stream_mode="updates"
+        ):
+            for node, output in event.items():
+                # Update status
+                if "status" in output:
+                    status_text = output["status"]
+
+                # Accumulate answer
+                if "answer_chunk" in output:
+                    answer_text += output["answer_chunk"]
+
+                # Update display with styled panel
+                content = f"[bold cyan]{status_text}[/bold cyan]\n\n{answer_text}"
+                live.update(Panel(content, title="K8s Troubleshooter", border_style="blue"))
+```
+
+**With progress bars:**
+
+```python
+def run_with_progress():
+    """Show progress for multi-step operations"""
+
+    with Progress(
+        SpinnerColumn(),
+        TextColumn("[progress.description]{task.description}"),
+        console=console
+    ) as progress:
+
+        task = progress.add_task("Processing...", total=None)
+
+        for event in app.stream(state, stream_mode="updates"):
+            for node, output in event.items():
+                if "status" in output:
+                    progress.update(task, description=output["status"])
+```
+
+### WebSocket Streaming
+
+For real-time bidirectional communication:
+
+```python
+from fastapi import WebSocket
+import json
+
+@app.websocket("/ws/agent")
+async def websocket_agent(websocket: WebSocket):
+    """Bidirectional WebSocket for agent interaction"""
+    await websocket.accept()
+
+    try:
+        while True:
+            # Receive question from client
+            data = await websocket.receive_text()
+            question_data = json.loads(data)
+
+            # Stream response
+            for event in agent_app.stream(
+                {"question": question_data["question"]},
+                stream_mode="updates"
+            ):
+                for node_name, output in event.items():
+                    # Send each update as JSON
+                    await websocket.send_json({
+                        "node": node_name,
+                        "output": output
+                    })
+
+            # Signal completion
+            await websocket.send_json({"status": "complete"})
+
+    except Exception as e:
+        await websocket.send_json({"error": str(e)})
+        await websocket.close()
+```
+
+### Error Recovery in Streams
+
+Robust error handling for production:
+
+```python
+def stream_with_recovery(question: str):
+    """Stream with graceful error recovery"""
+
+    try:
+        for event in app.stream(
+            {"question": question},
+            stream_mode="updates",
+            config={
+                "recursion_limit": 50,
+                "configurable": {"thread_id": "prod-user"}
+            }
+        ):
+            try:
+                for node_name, output in event.items():
+                    # Process output
+                    if "answer_chunk" in output:
+                        yield output["answer_chunk"]
+
+            except KeyError as e:
+                # Handle missing expected fields
+                yield f"\n[Warning: Unexpected output format]\n"
+                continue
+
+    except RecursionError:
+        yield "\n[Error: Agent exceeded recursion limit]\n"
+
+    except Exception as e:
+        # Catch-all for unexpected errors
+        yield f"\n[Error: {type(e).__name__}: {str(e)}]\n"
+```
+
+### Performance Optimization
+
+**Buffer strategy for high-throughput:**
+
+```python
+from collections import deque
+import asyncio
+
+class StreamBuffer:
+    """Buffer chunks for optimized streaming"""
+
+    def __init__(self, buffer_size=10):
+        self.buffer = deque(maxlen=buffer_size)
+        self.flush_threshold = 0.8 * buffer_size
+
+    def add(self, chunk):
+        """Add chunk to buffer"""
+        self.buffer.append(chunk)
+
+        if len(self.buffer) >= self.flush_threshold:
+            return self.flush()
+        return None
+
+    def flush(self):
+        """Flush buffer and return combined chunks"""
+        combined = "".join(self.buffer)
+        self.buffer.clear()
+        return combined
+
+# Usage
+buffer = StreamBuffer()
+for event in app.stream(state, stream_mode="updates"):
+    for node, output in event.items():
+        if "answer_chunk" in output:
+            flushed = buffer.add(output["answer_chunk"])
+            if flushed:
+                print(flushed, end="", flush=True)
+
+# Final flush
+if buffer.buffer:
+    print(buffer.flush(), end="", flush=True)
+```
+
+### Best Practices Summary
+
+**Production streaming should:**
+1. **Handle errors gracefully** - Never crash the stream
+2. **Provide feedback** - Status updates, progress indicators
+3. **Optimize buffering** - Balance latency vs throughput
+4. **Test thoroughly** - Simulate slow networks, interruptions
+5. **Monitor performance** - Track stream latency in LangSmith
+6. **Use appropriate protocol** - SSE for one-way, WebSocket for bidirectional
+7. **Clean up resources** - Close connections properly
+
+**Common pitfalls to avoid:**
+- Not handling network interruptions
+- Buffering too much (defeats streaming purpose)
+- Missing error states in UI
+- Not testing with realistic data sizes
+- Ignoring connection timeouts
+
+---
+
 ## Testing
 
 **Run Section 80 Tests:**
