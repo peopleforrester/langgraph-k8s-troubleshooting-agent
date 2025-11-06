@@ -4,15 +4,16 @@
 from typing import TypedDict, Annotated
 from operator import add
 from dotenv import load_dotenv
-import tiktoken
 
 load_dotenv()
 
 # Imports students will need for implementation:
+# import tiktoken
 # from langgraph.graph import StateGraph, END
 # from langgraph.graph.message import add_messages
 # from langchain_community.tools.tavily_search import TavilySearchResults
 # from langchain_openai import ChatOpenAI
+
 
 # TODO: Extend state schema with memory fields
 # Hint: Use Annotated[list, add_messages] for messages to maintain conversation history
@@ -33,19 +34,9 @@ class AgentState(TypedDict):
 
 
 # Initialize tools (from previous sections)
-try:
-    search_tool = TavilySearchResults(
-        max_results=3,
-        search_depth="advanced",
-        include_domains=["kubernetes.io", "cncf.io"]
-    )
-except Exception:
-    search_tool = None
-
-try:
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-except Exception:
-    llm = None
+# TODO: Copy tool initialization from Section 40
+search_tool = None  # TODO: Initialize TavilySearchResults
+llm = None  # TODO: Initialize ChatOpenAI
 
 
 # TODO: Implement token counting function

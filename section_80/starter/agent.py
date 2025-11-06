@@ -4,14 +4,15 @@
 from typing import TypedDict, Annotated
 from operator import add
 from dotenv import load_dotenv
-import logging
-import json
-import time
-import tiktoken
 
 load_dotenv()
 
 # Imports students will need for implementation:
+# import logging
+# import json
+# import time
+# import tiktoken
+# from typing import Optional, Tuple
 # from langgraph.graph import StateGraph, END
 # from langgraph.graph.message import add_messages
 # from langgraph.checkpoint.memory import MemorySaver
@@ -19,7 +20,6 @@ load_dotenv()
 # from langchain_openai import ChatOpenAI
 
 
-# Imports will be needed for implementation - see solution
 # TODO: Configure comprehensive logging
 # Hint: Use logging.basicConfig with FileHandler and StreamHandler
 # Example: handlers=[logging.FileHandler('k8s_agent.log'), logging.StreamHandler()]
@@ -36,7 +36,7 @@ class AgentState(TypedDict):
     validation_attempts: Annotated[list, add]
     is_valid: bool
     validation_feedback: str
-    messages: Annotated[list, add_messages]
+    # TODO: Add messages with add_messages reducer: Annotated[list, add_messages]
     conversation_summary: str
     token_count: int
     requires_approval: bool
@@ -50,7 +50,7 @@ class InputValidator:
     """Validate and sanitize user inputs"""
 
     @staticmethod
-    def validate_question(question: str) -> Tuple[bool, Optional[str]]:
+    def validate_question(question: str):  # -> Tuple[bool, Optional[str]]
         """
         Validate question format and content.
 
@@ -128,24 +128,15 @@ class ErrorHandler:
         pass  # TODO: Implement search error handling
 
 
-# Initialize checkpointer
-checkpointer = MemorySaver()
+# TODO: Initialize checkpointer
+# checkpointer = ...
+pass  # TODO: Create checkpointer
 
 
 # Initialize tools (from previous sections)
-try:
-    search_tool = TavilySearchResults(
-        max_results=3,
-        search_depth="advanced",
-        include_domains=["kubernetes.io", "cncf.io"]
-    )
-except Exception:
-    search_tool = None
-
-try:
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-except Exception:
-    llm = None
+# TODO: Copy tool initialization from Section 70
+search_tool = None  # TODO: Initialize TavilySearchResults
+llm = None  # TODO: Initialize ChatOpenAI
 
 
 # Copy all functions from Section 70

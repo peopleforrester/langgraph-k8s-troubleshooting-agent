@@ -4,11 +4,11 @@
 from typing import TypedDict, Annotated
 from operator import add
 from dotenv import load_dotenv
-import tiktoken
 
 load_dotenv()
 
 # Imports students will need for implementation:
+# import tiktoken
 # from langgraph.graph import StateGraph, END
 # from langgraph.graph.message import add_messages
 # from langgraph.checkpoint.memory import MemorySaver
@@ -17,6 +17,10 @@ load_dotenv()
 # Optional: LangSmith tracing
 # Set LANGCHAIN_TRACING_V2=true in .env to enable
 # Set LANGCHAIN_API_KEY=your-key in .env
+# Optional: LangSmith tracing
+# Set LANGCHAIN_TRACING_V2=true in .env to enable
+# Set LANGCHAIN_API_KEY=your-key in .env
+
 
 
 class AgentState(TypedDict):
@@ -29,7 +33,7 @@ class AgentState(TypedDict):
     validation_attempts: Annotated[list, add]
     is_valid: bool
     validation_feedback: str
-    messages: Annotated[list, add_messages]
+    # TODO: Add messages with add_messages reducer: Annotated[list, add_messages]
     conversation_summary: str
     token_count: int
 
@@ -41,19 +45,9 @@ pass  # TODO: Create checkpointer
 
 
 # Initialize tools (from previous sections)
-try:
-    search_tool = TavilySearchResults(
-        max_results=3,
-        search_depth="advanced",
-        include_domains=["kubernetes.io", "cncf.io"]
-    )
-except Exception:
-    search_tool = None
-
-try:
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-except Exception:
-    llm = None
+# TODO: Copy tool initialization from Section 50
+search_tool = None  # TODO: Initialize TavilySearchResults
+llm = None  # TODO: Initialize ChatOpenAI
 
 
 # Copy all functions from Section 50

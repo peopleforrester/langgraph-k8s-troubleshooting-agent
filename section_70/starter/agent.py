@@ -4,11 +4,11 @@
 from typing import TypedDict, Annotated
 from operator import add
 from dotenv import load_dotenv
-import tiktoken
 
 load_dotenv()
 
 # Imports students will need for implementation:
+# import tiktoken
 # from langgraph.graph import StateGraph, END
 # from langgraph.graph.message import add_messages
 # from langgraph.checkpoint.memory import MemorySaver
@@ -16,7 +16,6 @@ load_dotenv()
 # from langchain_openai import ChatOpenAI
 
 
-# Imports will be needed for implementation - see solution
 
 # TODO: Extend state schema with approval tracking
 class AgentState(TypedDict):
@@ -29,31 +28,23 @@ class AgentState(TypedDict):
     validation_attempts: Annotated[list, add]
     is_valid: bool
     validation_feedback: str
-    messages: Annotated[list, add_messages]
+    # TODO: Add messages with add_messages reducer: Annotated[list, add_messages]
     conversation_summary: str
     token_count: int
     # TODO: Add requires_approval field (bool) to track if human approval is needed
     pass
 
 
-# Initialize checkpointer for persistence
-checkpointer = MemorySaver()
+# TODO: Initialize checkpointer for persistence
+# Hint: Create a MemorySaver instance
+# checkpointer = ...
+pass  # TODO: Create checkpointer
 
 
-# Initialize tools
-try:
-    search_tool = TavilySearchResults(
-        max_results=3,
-        search_depth="advanced",
-        include_domains=["kubernetes.io", "cncf.io"]
-    )
-except Exception:
-    search_tool = None
-
-try:
-    llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-except Exception:
-    llm = None
+# Initialize tools (from previous sections)
+# TODO: Copy tool initialization from Section 60
+search_tool = None  # TODO: Initialize TavilySearchResults
+llm = None  # TODO: Initialize ChatOpenAI
 
 
 # Copy all functions from Section 60

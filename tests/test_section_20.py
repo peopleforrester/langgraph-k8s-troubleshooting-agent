@@ -2,7 +2,6 @@
 # ABOUTME: Tests basic StateGraph construction, node functions, and simple Q&A functionality
 
 import unittest
-from typing import TypedDict
 
 
 class TestSection20(unittest.TestCase):

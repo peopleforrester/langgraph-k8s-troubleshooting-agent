@@ -2,10 +2,7 @@
 # ABOUTME: Tests checkpointing, state persistence, thread management, and optional LangSmith tracing
 
 import unittest
-from typing import Annotated
-from unittest.mock import Mock, patch, MagicMock
-import tempfile
-import os
+from unittest.mock import Mock, patch
 
 
 class TestSection60(unittest.TestCase):

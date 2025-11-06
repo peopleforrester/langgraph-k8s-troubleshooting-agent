@@ -2,8 +2,7 @@
 # ABOUTME: Tests message history, token counting, context management, and streaming functionality
 
 import unittest
-from typing import Annotated
-from unittest.mock import Mock, patch, MagicMock
+from unittest.mock import Mock, patch
 
 
 class TestSection50(unittest.TestCase):
@@ -88,7 +87,10 @@ class TestSection50(unittest.TestCase):
 
             # Large conversation that exceeds threshold
             # Create messages with substantial content to exceed 4000 tokens
-            long_content = "This is a detailed Kubernetes troubleshooting question about pods, services, deployments, and various configuration issues. " * 20
+            long_content = (
+                "This is a detailed Kubernetes troubleshooting question about "
+                "pods, services, deployments, and various configuration issues. "
+            ) * 20
             large_messages = [
                 {"role": "user", "content": f"Question {i}: {long_content}"}
                 for i in range(20)
