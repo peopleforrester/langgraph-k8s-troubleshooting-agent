@@ -1,7 +1,6 @@
 # ABOUTME: Section 50 Solution - Conversational Troubleshooter with Memory & Streaming
 # ABOUTME: Adds conversation history, token counting, context management, and summarization
 
-import os
 from typing import TypedDict, Literal, Annotated
 from operator import add
 from dotenv import load_dotenv
@@ -81,7 +80,9 @@ Focus on: Issues discussed, solutions provided, current context."""
             return {
                 "conversation_summary": summary,
                 "messages": recent_messages,
-                "token_count": count_tokens(summary) + sum(count_tokens(str(m)) for m in recent_messages)
+                "token_count": count_tokens(str(summary)) + sum(
+
+                    count_tokens(str(m)) for m in recent_messages)
             }
         except Exception:
             return {"token_count": total_tokens}
@@ -125,8 +126,16 @@ def answer_with_memory(state: AgentState) -> dict:
     search_context = "\n".join([r['content'] for r in state.get("search_results", [])[:3]])
 
     # Include recent messages
-    recent_messages = state.get("messages", [])[-5:] if len(state.get("messages", [])) > 5 else state.get("messages", [])
-    messages_context = "\n".join([f"{m.get('role', 'user')}: {m.get('content', '')}" for m in recent_messages])
+    recent_messages = (
+
+        state.get("messages", [])[-5:] if len(state.get("messages", [])) > 5
+
+        else state.get("messages", []))
+    messages_context = "\n".join([
+
+        f"{m.get(\'role\', \'user\')}: {m.get(\'content\', \'\')}"
+
+        for m in recent_messages])
 
     prompt = f"""{context_prefix}You are helping troubleshoot Kubernetes issues.
 

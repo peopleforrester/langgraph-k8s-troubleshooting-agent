@@ -1,7 +1,7 @@
 # ABOUTME: Section 80 Solution - Production-Ready K8s Troubleshooter
-# ABOUTME: Adds comprehensive error handling, input validation, logging, retry logic, and performance monitoring
+# ABOUTME: Adds comprehensive error handling, input validation, logging,
+# ABOUTME: retry logic, and performance monitoring
 
-import os
 import logging
 import json
 import time
@@ -199,7 +199,9 @@ Focus on: Issues discussed, solutions provided, current context."""
             return {
                 "conversation_summary": summary,
                 "messages": recent_messages,
-                "token_count": count_tokens(summary) + sum(count_tokens(str(m)) for m in recent_messages)
+                "token_count": count_tokens(str(summary)) + sum(
+
+                    count_tokens(str(m)) for m in recent_messages)
             }
         except Exception as e:
             logger.error(f"Context summarization failed: {e}")
@@ -284,8 +286,18 @@ def safe_answer_with_search(state: AgentState) -> dict:
                 f"{r['content']}" for r in state.get("search_results", [])[:3]
             ])
 
-            recent_messages = state.get("messages", [])[-5:] if len(state.get("messages", [])) > 5 else state.get("messages", [])
-            messages_context = "\n".join([f"{m.get('role', 'user')}: {m.get('content', '')}" for m in recent_messages])
+            recent_messages = (
+
+
+                state.get("messages", [])[-5:] if len(state.get("messages", [])) > 5
+
+
+                else state.get("messages", []))
+            messages_context = "\n".join([
+
+                f"{m.get(\'role\', \'user\')}: {m.get(\'content\', \'\')}"
+
+                for m in recent_messages])
 
             prompt = f"""You are helping troubleshoot Kubernetes issues.
 

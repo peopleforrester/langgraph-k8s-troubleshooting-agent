@@ -2,10 +2,6 @@
 # ABOUTME: Students will add error handling, input validation, logging, retry logic, and monitoring
 
 import os
-import logging
-import json
-import time
-from typing import TypedDict, Literal, Annotated, Optional, Tuple
 from operator import add
 from dotenv import load_dotenv
 from langgraph.graph import StateGraph, END
@@ -13,10 +9,11 @@ from langgraph.graph.message import add_messages
 from langgraph.checkpoint.memory import MemorySaver
 from langchain_community.tools.tavily_search import TavilySearchResults
 from langchain_openai import ChatOpenAI
-import tiktoken
 
 load_dotenv()
 
+
+# Imports will be needed for implementation - see solution
 # TODO: Configure comprehensive logging
 # Hint: Use logging.basicConfig with FileHandler and StreamHandler
 # Example: handlers=[logging.FileHandler('k8s_agent.log'), logging.StreamHandler()]

@@ -2,18 +2,17 @@
 # ABOUTME: Students will add state persistence, checkpointing, and thread management
 
 import os
-from typing import TypedDict, Literal, Annotated
 from operator import add
 from dotenv import load_dotenv
 from langgraph.graph import StateGraph, END
 from langgraph.graph.message import add_messages
-from langgraph.checkpoint.memory import MemorySaver
 from langchain_community.tools.tavily_search import TavilySearchResults
 from langchain_openai import ChatOpenAI
-import tiktoken
 
 load_dotenv()
 
+
+# Imports will be needed for implementation - see solution
 # Optional: LangSmith tracing
 # Set LANGCHAIN_TRACING_V2=true in .env to enable
 # Set LANGCHAIN_API_KEY=your-key in .env
