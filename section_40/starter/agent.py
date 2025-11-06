@@ -1,16 +1,18 @@
 # ABOUTME: Section 40 Starter - Self-Correcting Troubleshooter
 # ABOUTME: Students will add validation, refinement loops, and state reducers
 
-import os
-from typing import TypedDict, Literal, Annotated
-from operator import add
+from typing import TypedDict
 from dotenv import load_dotenv
-from langgraph.graph import StateGraph, END
-from langchain_community.tools.tavily_search import TavilySearchResults
-from langchain_openai import ChatOpenAI
 
 # Load environment variables
 load_dotenv()
+
+# Imports will be needed for implementation:
+# from typing import Literal, Annotated
+# from operator import add
+# from langgraph.graph import StateGraph, END
+# from langchain_community.tools.tavily_search import TavilySearchResults
+# from langchain_openai import ChatOpenAI
 
 
 # TODO: Expand state schema with validation fields

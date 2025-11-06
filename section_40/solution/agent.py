@@ -1,7 +1,7 @@
 # ABOUTME: Section 40 Solution - Self-Correcting Troubleshooter
-# ABOUTME: Adds validation, refinement loops, and state reducers for iterative improvement
+# ABOUTME: Adds validation, refinement loops, and state reducers for
+# ABOUTME: iterative improvement
 
-import os
 from typing import TypedDict, Literal, Annotated
 from operator import add
 from dotenv import load_dotenv
@@ -61,7 +61,7 @@ def search_k8s_docs(state: AgentState) -> dict:
     try:
         results = search_tool.invoke(state["search_query"])
         return {"search_results": results}
-    except Exception as e:
+    except Exception:
         return {"search_results": []}
 
 
@@ -123,7 +123,7 @@ VALID: [reason] or INVALID: [what's missing]"""
 
     try:
         response = llm.invoke(prompt)
-        result = response.content
+        result = str(response.content)
         is_valid = result.startswith("VALID")
 
         return {
@@ -152,7 +152,7 @@ Provide an improved answer that addresses the feedback."""
     try:
         response = llm.invoke(prompt)
         return {"answer": response.content}
-    except Exception as e:
+    except Exception:
         return {"answer": state['answer']}  # Keep original on error
 
 
