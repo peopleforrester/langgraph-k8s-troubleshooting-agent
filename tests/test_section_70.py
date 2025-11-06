@@ -2,8 +2,7 @@
 # ABOUTME: Tests interrupts, approval workflows, manual state updates, and resumption
 
 import unittest
-from typing import Annotated
-from unittest.mock import Mock, patch, MagicMock
+from unittest.mock import Mock, patch
 
 
 class TestSection70(unittest.TestCase):
@@ -44,7 +43,7 @@ class TestSection70(unittest.TestCase):
             config = {"configurable": {"thread_id": "interrupt-test"}}
 
             # Invoke - should interrupt before search
-            result = app.invoke({
+            _ = app.invoke({
                 "question": "Complex question requiring search",
                 "answer": "",
                 "search_query": "",
@@ -91,7 +90,7 @@ class TestSection70(unittest.TestCase):
             config = {"configurable": {"thread_id": "resume-test"}}
 
             # First invocation - may interrupt
-            result1 = app.invoke({
+            _ = app.invoke({
                 "question": "Test question",
                 "answer": "",
                 "search_query": "",
@@ -107,7 +106,7 @@ class TestSection70(unittest.TestCase):
             }, config)
 
             # Get current state
-            state = app.get_state(config)
+            _ = app.get_state(config)
 
             # Resume execution (pass None to continue)
             result2 = app.invoke(None, config)
@@ -137,7 +136,7 @@ class TestSection70(unittest.TestCase):
             config = {"configurable": {"thread_id": "update-test"}}
 
             # Invoke
-            result1 = app.invoke({
+            _ = app.invoke({
                 "question": "Original question",
                 "answer": "",
                 "search_query": "",
@@ -209,7 +208,7 @@ class TestSection70(unittest.TestCase):
             config = {"configurable": {"thread_id": "workflow-test"}}
 
             # Step 1: Initial invocation
-            result1 = app.invoke({
+            _ = app.invoke({
                 "question": "Test question",
                 "answer": "",
                 "search_query": "",
@@ -264,7 +263,7 @@ class TestSection70(unittest.TestCase):
             config = {"configurable": {"thread_id": "reject-test"}}
 
             # Initial invocation
-            result1 = app.invoke({
+            _ = app.invoke({
                 "question": "Original question",
                 "answer": "",
                 "search_query": "",
@@ -328,7 +327,7 @@ class TestSection70(unittest.TestCase):
             config = {"configurable": {"thread_id": "inspect-test"}}
 
             # Invoke
-            result = app.invoke({
+            _ = app.invoke({
                 "question": "Test question",
                 "answer": "",
                 "search_query": "",
@@ -377,7 +376,7 @@ class TestSection70(unittest.TestCase):
             config = {"configurable": {"thread_id": "multi-interrupt-test"}}
 
             # First invocation - may hit first interrupt
-            result1 = app.invoke({
+            _ = app.invoke({
                 "question": "Test",
                 "answer": "",
                 "search_query": "",

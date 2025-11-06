@@ -17,10 +17,6 @@ load_dotenv()
 # Optional: LangSmith tracing
 # Set LANGCHAIN_TRACING_V2=true in .env to enable
 # Set LANGCHAIN_API_KEY=your-key in .env
-# Optional: LangSmith tracing
-# Set LANGCHAIN_TRACING_V2=true in .env to enable
-# Set LANGCHAIN_API_KEY=your-key in .env
-
 
 
 class AgentState(TypedDict):

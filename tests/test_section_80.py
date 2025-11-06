@@ -2,9 +2,7 @@
 # ABOUTME: Tests error handling, input validation, logging, retry logic, and performance metrics
 
 import unittest
-from typing import Annotated
-from unittest.mock import Mock, patch, MagicMock, call
-import logging
+from unittest.mock import Mock, patch
 
 
 class TestSection80(unittest.TestCase):
@@ -284,8 +282,6 @@ class TestSection80(unittest.TestCase):
     def test_logging_configured(self, mock_logger):
         """Test that logging is configured properly"""
         try:
-            from section_80.solution.agent import safe_search_k8s_docs
-
             # Logger should exist
             self.assertIsNotNone(mock_logger)
 

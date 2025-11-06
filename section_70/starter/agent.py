@@ -16,7 +16,6 @@ load_dotenv()
 # from langchain_openai import ChatOpenAI
 
 
-
 # TODO: Extend state schema with approval tracking
 class AgentState(TypedDict):
     """State with conversation memory, persistence, and approval tracking"""

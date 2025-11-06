@@ -59,7 +59,7 @@ class TestSection60(unittest.TestCase):
             config = {"configurable": {"thread_id": thread_id}}
 
             # First invocation
-            result1 = app.invoke({
+            _ = app.invoke({
                 "question": "What is a pod?",
                 "answer": "",
                 "search_query": "",
@@ -102,7 +102,7 @@ class TestSection60(unittest.TestCase):
 
             # Session 1
             config1 = {"configurable": {"thread_id": "session-1"}}
-            result1 = app.invoke({
+            _ = app.invoke({
                 "question": "What is a pod?",
                 "answer": "",
                 "search_query": "",
@@ -118,7 +118,7 @@ class TestSection60(unittest.TestCase):
 
             # Session 2
             config2 = {"configurable": {"thread_id": "session-2"}}
-            result2 = app.invoke({
+            _ = app.invoke({
                 "question": "What is a service?",
                 "answer": "",
                 "search_query": "",
@@ -171,7 +171,7 @@ class TestSection60(unittest.TestCase):
             config = {"configurable": {"thread_id": thread_id}}
 
             # First question
-            result1 = app.invoke({
+            _ = app.invoke({
                 "question": "What is a pod?",
                 "answer": "",
                 "search_query": "",
@@ -222,9 +222,9 @@ class TestSection60(unittest.TestCase):
             # Check for put/get methods typical of checkpointers
             # MemorySaver should have these methods
             self.assertTrue(
-                hasattr(checkpointer, 'put') or
-                hasattr(checkpointer, 'aget') or
-                str(type(checkpointer).__name__).endswith('Saver')
+                hasattr(checkpointer, 'put')
+                or hasattr(checkpointer, 'aget')
+                or str(type(checkpointer).__name__).endswith('Saver')
             )
 
         except ImportError:
@@ -305,7 +305,7 @@ class TestSection60(unittest.TestCase):
 
             config = {"configurable": {"thread_id": "snapshot-test"}}
 
-            result = app.invoke({
+            _ = app.invoke({
                 "question": "Test",
                 "answer": "",
                 "search_query": "",
