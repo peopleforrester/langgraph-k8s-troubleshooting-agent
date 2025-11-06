@@ -2,7 +2,9 @@
 # ABOUTME: Students will build their first LangGraph application with basic Q&A functionality
 
 from typing import TypedDict
-from langgraph.graph import StateGraph
+
+# Imports students will need:
+# from langgraph.graph import StateGraph, END
 
 
 # TODO: Define state schema

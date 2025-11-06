@@ -1,16 +1,22 @@
 # ABOUTME: Section 80 Starter - Production-Ready K8s Troubleshooter
 # ABOUTME: Students will add error handling, input validation, logging, retry logic, and monitoring
 
-import os
+from typing import TypedDict, Annotated
 from operator import add
 from dotenv import load_dotenv
-from langgraph.graph import StateGraph, END
-from langgraph.graph.message import add_messages
-from langgraph.checkpoint.memory import MemorySaver
-from langchain_community.tools.tavily_search import TavilySearchResults
-from langchain_openai import ChatOpenAI
+import logging
+import json
+import time
+import tiktoken
 
 load_dotenv()
+
+# Imports students will need for implementation:
+# from langgraph.graph import StateGraph, END
+# from langgraph.graph.message import add_messages
+# from langgraph.checkpoint.memory import MemorySaver
+# from langchain_community.tools.tavily_search import TavilySearchResults
+# from langchain_openai import ChatOpenAI
 
 
 # Imports will be needed for implementation - see solution
