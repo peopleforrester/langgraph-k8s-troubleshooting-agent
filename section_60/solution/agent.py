@@ -135,16 +135,12 @@ def answer_with_memory(state: AgentState) -> dict:
     search_context = "\n".join([r['content'] for r in state.get("search_results", [])[:3]])
 
     # Include recent messages
-    recent_messages = (
-
-        state.get("messages", [])[-5:] if len(state.get("messages", [])) > 5
-
+    recent_messages = (state.get("messages", [])[-5:]
+        if len(state.get("messages", [])) > 5
         else state.get("messages", []))
-    messages_context = "\n".join([
-
-        f"{m.get(\'role\', \'user\')}: {m.get(\'content\', \'\')}"
-
-        for m in recent_messages])
+    messages_context = "\n".join(
+        [f"{m.get('role', 'user')}: {m.get('content', '')}"
+         for m in recent_messages])
 
     prompt = f"""{context_prefix}You are helping troubleshoot Kubernetes issues.
 
