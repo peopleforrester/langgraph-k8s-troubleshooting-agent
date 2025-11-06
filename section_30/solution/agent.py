@@ -1,7 +1,7 @@
 # ABOUTME: Section 30 Solution - Smart Documentation Search
-# ABOUTME: Adds routing, web search (Tavily), and LLM integration for intelligent K8s troubleshooting
+# ABOUTME: Adds routing, web search (Tavily), and LLM integration for
+# ABOUTME: intelligent K8s troubleshooting
 
-import os
 from typing import TypedDict, Literal
 from dotenv import load_dotenv
 from langgraph.graph import StateGraph, END
@@ -143,9 +143,12 @@ def answer_directly(state: AgentState) -> dict:
         )
     elif "service" in question:
         answer = (
-            "A Service is an abstraction that defines a logical set of Pods and a policy to access them. "
-            "It provides stable networking for your Pods, even as they are created and destroyed. "
-            "Services enable load balancing and service discovery in Kubernetes."
+            "A Service is an abstraction that defines a logical set of Pods "
+            "and a policy to access them. "
+            "It provides stable networking for your Pods, even as they are "
+            "created and destroyed. "
+            "Services enable load balancing and service discovery in "
+            "Kubernetes."
         )
     elif "deployment" in question:
         answer = (
@@ -160,13 +163,17 @@ def answer_directly(state: AgentState) -> dict:
         )
     elif "configmap" in question:
         answer = (
-            "A ConfigMap is an API object used to store non-confidential configuration data in key-value pairs. "
-            "Pods can consume ConfigMaps as environment variables, command-line arguments, or configuration files."
+            "A ConfigMap is an API object used to store non-confidential "
+            "configuration data in key-value pairs. "
+            "Pods can consume ConfigMaps as environment variables, "
+            "command-line arguments, or configuration files."
         )
     else:
         answer = (
-            "I can answer questions about basic Kubernetes concepts like pods, services, deployments, "
-            "namespaces, and configmaps. For complex troubleshooting questions, I'll search the documentation."
+            "I can answer questions about basic Kubernetes concepts like "
+            "pods, services, deployments, namespaces, and configmaps. "
+            "For complex troubleshooting questions, I'll search the "
+            "documentation."
         )
 
     return {"answer": answer}

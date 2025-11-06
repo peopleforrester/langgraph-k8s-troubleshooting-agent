@@ -1,15 +1,16 @@
 # ABOUTME: Section 30 Starter - Smart Documentation Search
 # ABOUTME: Students will add routing, web search (Tavily), and LLM integration to the K8s agent
 
-import os
-from typing import TypedDict, Literal
+from typing import TypedDict
 from dotenv import load_dotenv
-from langgraph.graph import StateGraph, END
-from langchain_community.tools.tavily_search import TavilySearchResults
-from langchain_openai import ChatOpenAI
 
 # Load environment variables
 load_dotenv()
+
+# Imports will be needed for implementation:
+# from langgraph.graph import StateGraph, END
+# from langchain_community.tools.tavily_search import TavilySearchResults
+# from langchain_openai import ChatOpenAI
 
 
 # TODO: Define expanded state schema

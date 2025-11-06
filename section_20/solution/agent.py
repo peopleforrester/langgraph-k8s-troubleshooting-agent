@@ -2,7 +2,7 @@
 # ABOUTME: A simple Q&A agent that answers basic Kubernetes questions using hardcoded responses
 
 from typing import TypedDict
-from langgraph.graph import StateGraph, END
+from langgraph.graph import StateGraph
 
 
 class AgentState(TypedDict):
@@ -33,9 +33,12 @@ def answer_k8s_question(state: AgentState) -> dict:
         )
     elif "service" in question:
         answer = (
-            "A Service is an abstraction that defines a logical set of Pods and a policy to access them. "
-            "It provides stable networking for your Pods, even as they are created and destroyed. "
-            "Services enable load balancing and service discovery in Kubernetes."
+            "A Service is an abstraction that defines a logical set of Pods "
+            "and a policy to access them. "
+            "It provides stable networking for your Pods, even as they are "
+            "created and destroyed. "
+            "Services enable load balancing and service discovery in "
+            "Kubernetes."
         )
     elif "deployment" in question:
         answer = (
@@ -50,8 +53,10 @@ def answer_k8s_question(state: AgentState) -> dict:
         )
     elif "configmap" in question:
         answer = (
-            "A ConfigMap is an API object used to store non-confidential configuration data in key-value pairs. "
-            "Pods can consume ConfigMaps as environment variables, command-line arguments, or configuration files."
+            "A ConfigMap is an API object used to store non-confidential "
+            "configuration data in key-value pairs. "
+            "Pods can consume ConfigMaps as environment variables, "
+            "command-line arguments, or configuration files."
         )
     else:
         answer = (
