@@ -127,8 +127,8 @@ def answer_with_memory(state: AgentState) -> dict:
 
     # Include recent messages
     recent_messages = (state.get("messages", [])[-5:]
-        if len(state.get("messages", [])) > 5
-        else state.get("messages", []))
+                       if len(state.get("messages", [])) > 5
+                       else state.get("messages", []))
     messages_context = "\n".join(
         [f"{m.get('role', 'user')}: {m.get('content', '')}"
          for m in recent_messages])

@@ -132,9 +132,9 @@ def check_approval(state: AgentState) -> dict:
     complex_keywords = ["troubleshoot", "debug", "investigate", "analyze"]
 
     needs_approval = (
-        any(keyword in question for keyword in dangerous_keywords) or
-        (state.get("needs_search", False) and
-         any(keyword in question for keyword in complex_keywords))
+        any(keyword in question for keyword in dangerous_keywords)
+        or (state.get("needs_search", False)
+            and any(keyword in question for keyword in complex_keywords))
     )
 
     return {"requires_approval": needs_approval}
@@ -158,8 +158,8 @@ def answer_with_memory(state: AgentState) -> dict:
     search_context = "\n".join([r['content'] for r in state.get("search_results", [])[:3]])
 
     recent_messages = (state.get("messages", [])[-5:]
-        if len(state.get("messages", [])) > 5
-        else state.get("messages", []))
+                       if len(state.get("messages", [])) > 5
+                       else state.get("messages", []))
     messages_context = "\n".join(
         [f"{m.get('role', 'user')}: {m.get('content', '')}"
          for m in recent_messages])
