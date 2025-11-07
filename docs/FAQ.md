@@ -487,6 +487,171 @@ Use graph visualization to verify all paths lead to `END`.
    ```
 4. **Check usage** - https://platform.openai.com/account/usage
 
+### Q: Error: git rejected my commit with "SECRETS DETECTED"
+
+**A:** The pre-commit hook found an API key in your staged files:
+
+**Solutions:**
+1. **Review the file** mentioned in the error message
+2. **Remove hardcoded keys**:
+   ```python
+   # ❌ Bad - hardcoded
+   api_key = "sk-proj-abc123..."
+
+   # ✅ Good - from environment
+   import os
+   api_key = os.getenv("OPENAI_API_KEY")
+   ```
+3. **Use .env file** for all API keys
+4. **Retry commit** after removing secrets
+
+**If you really need to commit (NOT RECOMMENDED):**
+```bash
+git commit --no-verify  # Bypasses hook
+```
+
+### Q: Error: tests fail with "ModuleNotFoundError"
+
+**A:** Python can't find the course modules:
+
+**Solutions:**
+1. **Check virtual environment is activated**:
+   ```bash
+   which python  # Should show path to venv/bin/python
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Run tests from repository root**:
+   ```bash
+   # ✅ Correct - from root
+   python -m unittest tests.test_section_20
+
+   # ❌ Wrong - from inside directory
+   cd section_20 && python -m unittest ...
+   ```
+
+### Q: Error: LangGraph Studio shows "Connection refused"
+
+**A:** Studio isn't running or port conflict:
+
+**Solutions:**
+1. **Start Studio**:
+   ```bash
+   langgraph dev
+   ```
+
+2. **Check it's running**:
+   ```bash
+   curl http://localhost:8000
+   # Should return HTML (not connection refused)
+   ```
+
+3. **Port conflict** - Change port:
+   ```bash
+   langgraph dev --port 8001
+   ```
+
+4. **Check langgraph.json** exists in repository root
+
+### Q: Warning: "Your branch is behind origin/main"
+
+**A:** Remote repository has changes you don't have locally:
+
+**Solution:**
+```bash
+# Pull changes
+git pull origin main
+
+# If you have uncommitted changes
+git stash  # Save your changes
+git pull origin main
+git stash pop  # Restore your changes
+```
+
+### Q: My graph runs but produces wrong answers
+
+**A:** Logic error, not syntax error:
+
+**Debugging steps:**
+1. **Add print statements**:
+   ```python
+   def my_node(state: AgentState) -> AgentState:
+       print(f"DEBUG: state = {state}")
+       # Your logic here
+       print(f"DEBUG: returning {result}")
+       return result
+   ```
+
+2. **Use LangGraph Studio** (Section 40):
+   ```bash
+   langgraph dev
+   # Visit http://localhost:8000
+   # Step through execution visually
+   ```
+
+3. **Check state updates**:
+   ```python
+   # Verify you're returning dict with correct keys
+   def my_node(state: AgentState) -> AgentState:
+       return {"answer": "..."} # ✅ Returns dict
+       # return "..." # ❌ Wrong - returns string
+   ```
+
+4. **Inspect full trace** with LangSmith (Section 60)
+
+### Q: Error: "Cannot pickle" or "Cannot serialize"
+
+**A:** You're trying to save something that can't be pickled:
+
+**Common causes:**
+- Lambda functions in state
+- Open file handles
+- Certain external objects
+
+**Solutions:**
+```python
+# ❌ Bad - lambda can't be pickled
+class AgentState(TypedDict):
+    processor: Callable  # Contains lambda
+
+# ✅ Good - use named function
+def process_data(x):
+    return x * 2
+
+class AgentState(TypedDict):
+    data: str  # Simple types only
+```
+
+### Q: Tests pass but my agent.py doesn't work
+
+**A:** Tests verify patterns, not full functionality:
+
+**Common issues:**
+1. **Missing .env file**:
+   ```bash
+   cp .env.example .env
+   # Edit .env with your actual API keys
+   ```
+
+2. **Not loading .env in agent.py**:
+   ```python
+   from dotenv import load_dotenv
+   load_dotenv()  # Add this at top of agent.py
+   ```
+
+3. **Running wrong file**:
+   ```bash
+   # ✅ Run solution
+   python section_20/solution/agent.py
+
+   # ❌ Running starter (incomplete)
+   python section_20/starter/agent.py
+   ```
+
 ---
 
 ## Performance & Optimization

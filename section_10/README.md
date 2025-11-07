@@ -528,6 +528,120 @@ python test_setup.py
 
 ---
 
+## 🔒 Security Best Practices
+
+### API Key Safety
+
+**CRITICAL**: API keys are like passwords - they give access to your accounts and cost you money if misused.
+
+#### Pre-Commit Hook Protection
+
+We provide a pre-commit hook that automatically scans for API keys before you commit:
+
+```bash
+# Install the pre-commit hook (run once)
+bash scripts/install_hooks.sh
+```
+
+**What it does:**
+- ✅ Scans all staged files before commit
+- ✅ Detects API key patterns (OpenAI, Tavily, LangSmith)
+- ✅ Blocks commits containing secrets
+- ✅ Prevents accidental credential leaks
+
+**Test it:**
+```bash
+# This should be blocked by the hook
+echo "OPENAI_API_KEY=sk-test123" > test.txt
+git add test.txt
+git commit -m "test"
+# Hook will block this commit!
+```
+
+#### Environment File Security
+
+**DO:**
+- ✅ Keep API keys in `.env` file only
+- ✅ Verify `.env` is in `.gitignore`
+- ✅ Use `.env.example` as a template (safe to commit)
+- ✅ Rotate keys if accidentally exposed
+- ✅ Set usage limits in provider dashboards
+
+**DON'T:**
+- ❌ Hardcode API keys in Python files
+- ❌ Commit `.env` to git
+- ❌ Share API keys in chat/email
+- ❌ Use production keys for development
+- ❌ Screenshot code with visible keys
+
+#### Verify .gitignore
+
+Check that sensitive files are excluded:
+
+```bash
+# Should show .env in .gitignore
+cat .gitignore | grep "\.env"
+
+# Should be empty (not tracked by git)
+git ls-files | grep "\.env$"
+```
+
+**Expected:** First command shows `.env`, second command shows nothing.
+
+#### If You Accidentally Commit a Key
+
+**IMMEDIATE ACTIONS:**
+
+1. **Revoke the key immediately** in the provider dashboard:
+   - OpenAI: https://platform.openai.com/api-keys → Revoke
+   - Tavily: https://tavily.com/dashboard → Delete key
+   - LangSmith: https://smith.langchain.com/settings/api-keys → Delete
+
+2. **Generate new keys** in the same dashboards
+
+3. **Update your `.env`** with new keys
+
+4. **Remove from git history** (if pushed):
+```bash
+# WARNING: Rewrites history - coordinate with team
+git filter-branch --force --index-filter \
+  "git rm --cached --ignore-unmatch .env" \
+  --prune-empty --tag-name-filter cat -- --all
+git push origin --force --all
+```
+
+**Note:** Even after removal from git history, assume the old key was compromised. Always revoke and rotate.
+
+#### API Key Best Practices
+
+**OpenAI:**
+- Set usage limits in [dashboard](https://platform.openai.com/account/billing/limits)
+- Monitor usage at [usage page](https://platform.openai.com/account/usage)
+- Use separate keys for dev/prod
+
+**Tavily:**
+- Free tier is 1,000 searches/month - sufficient for this course
+- Monitor at [dashboard](https://tavily.com/dashboard)
+
+**LangSmith:**
+- Free tier is 5,000 traces/month - sufficient for this course
+- Monitor at [dashboard](https://smith.langchain.com)
+
+#### Development vs Production
+
+**For this course (development):**
+- Keep keys local in `.env`
+- Use pre-commit hook
+- Don't share project folder with `.env`
+
+**For production (future):**
+- Use environment variables in deployment platform
+- Use secret management (AWS Secrets Manager, Kubernetes Secrets)
+- Implement key rotation policies
+- Use API key restrictions (IP whitelist, rate limits)
+
+---
+
 ## 🧠 What is LangGraph?
 
 ### The Mental Model
@@ -724,6 +838,8 @@ Before proceeding to Section 20, verify:
 - [ ] Tavily API key obtained and in `.env`
 - [ ] LangSmith account created (key in `.env` for Section 60)
 - [ ] Test script runs successfully (all ✅)
+- [ ] **Security**: Pre-commit hook installed (`bash scripts/install_hooks.sh`)
+- [ ] **Security**: Verified `.env` is in `.gitignore`
 - [ ] Code editor ready
 - [ ] Git configured (if using version control)
 - [ ] Read and understood course structure

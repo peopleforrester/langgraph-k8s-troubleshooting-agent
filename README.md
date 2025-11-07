@@ -211,6 +211,12 @@ Each section contains:
 - `solution/`: Reference implementation
 - `README.md`: Detailed instructions and concepts
 
+**Quick References:**
+- 📋 [Quick Reference Cheat Sheet](docs/QUICK_REFERENCE.md) - Copy-paste patterns
+- 📚 [Common Patterns](docs/common-patterns.md) - Detailed explanations
+- ❓ [FAQ](docs/FAQ.md) - Frequently asked questions
+- 🔀 [Git Workflow](docs/git-workflow.md) - Branch navigation guide
+
 ### For Instructors
 
 - See `docs/curriculum-outline.md` for complete teaching plan
