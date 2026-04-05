@@ -278,7 +278,7 @@ RateLimitError: You exceeded your rate limit
    ```
 2. Check domain filters:
    ```python
-   TavilySearchResults(
+   TavilySearch(
        include_domains=["kubernetes.io", "cncf.io"]  # Not too restrictive
    )
    ```
@@ -504,7 +504,7 @@ Error: Could not start LangGraph Studio
    ```
 2. Reduce search results:
    ```python
-   search_tool = TavilySearchResults(max_results=3)  # Fewer results
+   search_tool = TavilySearch(max_results=3)  # Fewer results
    ```
 3. Cache search results:
    ```python

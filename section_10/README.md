@@ -490,7 +490,7 @@ If you prefer to test manually, create a test file:
 from dotenv import load_dotenv
 import os
 from langchain_openai import ChatOpenAI
-from langchain_community.tools.tavily_search import TavilySearchResults
+from langchain_tavily import TavilySearch
 
 load_dotenv()
 
@@ -504,7 +504,7 @@ except Exception as e:
 
 # Test Tavily
 try:
-    search = TavilySearchResults(max_results=1)
+    search = TavilySearch(max_results=1)
     results = search.invoke("Kubernetes pod")
     print(f"✅ Tavily: Found {len(results)} result(s)")
 except Exception as e:

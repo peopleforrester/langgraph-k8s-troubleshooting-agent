@@ -1,6 +1,5 @@
-# ABOUTME: Section 80 Solution - Production-Ready K8s Troubleshooter
-# ABOUTME: Adds comprehensive error handling, input validation, logging,
-# ABOUTME: retry logic, and performance monitoring
+# ABOUTME: Section 80 Solution - Production-Ready K8s Troubleshooter with error handling and monitoring
+# ABOUTME: Adds input validation, logging, retry logic, and performance metrics for production use
 
 import logging
 import json
@@ -11,7 +10,7 @@ from dotenv import load_dotenv
 from langgraph.graph import StateGraph, END
 from langgraph.graph.message import add_messages
 from langgraph.checkpoint.memory import MemorySaver
-from langchain_community.tools.tavily_search import TavilySearchResults
+from langchain_tavily import TavilySearch
 from langchain_openai import ChatOpenAI
 import tiktoken
 
@@ -150,7 +149,7 @@ checkpointer = MemorySaver()
 
 # Initialize tools with error handling
 try:
-    search_tool = TavilySearchResults(
+    search_tool = TavilySearch(
         max_results=3,
         search_depth="advanced",
         include_domains=["kubernetes.io", "cncf.io"]
@@ -361,11 +360,12 @@ Respond: VALID: [reason] or INVALID: [what's missing]"""
             }
 
         response = llm.invoke(prompt)
-        is_valid = response.content.startswith("VALID")
+        content = str(response.content)
+        is_valid = content.startswith("VALID")
 
         return {
             "is_valid": is_valid,
-            "validation_feedback": response.content,
+            "validation_feedback": content,
             "validation_attempts": [{"attempt": len(state.get("validation_attempts", [])) + 1}]
         }
     except Exception as e:

@@ -6,7 +6,7 @@ from operator import add
 from dotenv import load_dotenv
 from langgraph.graph import StateGraph, END
 from langgraph.graph.message import add_messages
-from langchain_community.tools.tavily_search import TavilySearchResults
+from langchain_tavily import TavilySearch
 from langchain_openai import ChatOpenAI
 import tiktoken
 
@@ -30,7 +30,7 @@ class AgentState(TypedDict):
 
 # Initialize tools
 try:
-    search_tool = TavilySearchResults(
+    search_tool = TavilySearch(
         max_results=3,
         search_depth="advanced",
         include_domains=["kubernetes.io", "cncf.io"]
@@ -185,7 +185,8 @@ Respond: VALID: [reason] or INVALID: [what's missing]"""
 
     try:
         response = llm.invoke(prompt)
-        is_valid = response.content.startswith("VALID")
+        content = str(response.content)
+        is_valid = content.startswith("VALID")
 
         return {
             "is_valid": is_valid,

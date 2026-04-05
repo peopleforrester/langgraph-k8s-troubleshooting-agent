@@ -1,11 +1,10 @@
-# ABOUTME: Section 30 Solution - Smart Documentation Search
-# ABOUTME: Adds routing, web search (Tavily), and LLM integration for
-# ABOUTME: intelligent K8s troubleshooting
+# ABOUTME: Section 30 Solution - Smart Documentation Search with routing, web search, and LLM integration
+# ABOUTME: Adds Tavily-based search, conditional routing, and intelligent K8s troubleshooting
 
 from typing import TypedDict, Literal
 from dotenv import load_dotenv
 from langgraph.graph import StateGraph, END
-from langchain_community.tools.tavily_search import TavilySearchResults
+from langchain_tavily import TavilySearch
 from langchain_openai import ChatOpenAI
 
 # Load environment variables
@@ -23,7 +22,7 @@ class AgentState(TypedDict):
 
 # Initialize tools (with error handling for missing API keys)
 try:
-    search_tool = TavilySearchResults(
+    search_tool = TavilySearch(
         max_results=3,
         search_depth="advanced",
         include_domains=["kubernetes.io", "cncf.io"]

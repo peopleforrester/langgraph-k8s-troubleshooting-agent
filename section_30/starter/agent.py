@@ -9,7 +9,7 @@ load_dotenv()
 
 # Imports students will need for implementation:
 # from langgraph.graph import StateGraph, END
-# from langchain_community.tools.tavily_search import TavilySearchResults
+# from langchain_tavily import TavilySearch
 # from langchain_openai import ChatOpenAI
 
 
@@ -24,9 +24,9 @@ class AgentState(TypedDict):
 
 
 # TODO: Initialize tools
-# Hint: Create TavilySearchResults with max_results=3 and domain filters for K8s docs
+# Hint: Create TavilySearch with max_results=3 and domain filters for K8s docs
 # Hint: Create ChatOpenAI with model="gpt-4o-mini" and temperature=0
-search_tool = None  # TODO: Initialize TavilySearchResults
+search_tool = None  # TODO: Initialize TavilySearch
 llm = None  # TODO: Initialize ChatOpenAI
 
 

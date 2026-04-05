@@ -1,12 +1,11 @@
-# ABOUTME: Section 40 Solution - Self-Correcting Troubleshooter
-# ABOUTME: Adds validation, refinement loops, and state reducers for
-# ABOUTME: iterative improvement
+# ABOUTME: Section 40 Solution - Self-Correcting Troubleshooter with validation and refinement
+# ABOUTME: Adds validation loops, state reducers, and iterative improvement for K8s answers
 
 from typing import TypedDict, Literal, Annotated
 from operator import add
 from dotenv import load_dotenv
 from langgraph.graph import StateGraph, END
-from langchain_community.tools.tavily_search import TavilySearchResults
+from langchain_tavily import TavilySearch
 from langchain_openai import ChatOpenAI
 
 load_dotenv()
@@ -26,7 +25,7 @@ class AgentState(TypedDict):
 
 # Initialize tools
 try:
-    search_tool = TavilySearchResults(
+    search_tool = TavilySearch(
         max_results=3,
         search_depth="advanced",
         include_domains=["kubernetes.io", "cncf.io"]

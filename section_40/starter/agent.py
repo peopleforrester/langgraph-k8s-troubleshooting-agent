@@ -3,7 +3,7 @@
 
 from typing import TypedDict, Literal
 from dotenv import load_dotenv
-from langchain_community.tools.tavily_search import TavilySearchResults
+from langchain_tavily import TavilySearch
 from langchain_openai import ChatOpenAI
 
 # Load environment variables
@@ -32,7 +32,7 @@ class AgentState(TypedDict):
 
 # Initialize tools (from Section 30)
 try:
-    search_tool = TavilySearchResults(
+    search_tool = TavilySearch(
         max_results=3,
         search_depth="advanced",
         include_domains=["kubernetes.io", "cncf.io"]

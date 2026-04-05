@@ -671,7 +671,7 @@ llm = ChatOpenAI(model="gpt-4o-mini")  # Recommended for course
 
 **2. Reduce search results**
 ```python
-search_tool = TavilySearchResults(
+search_tool = TavilySearch(
     max_results=3  # Start with 3, not 10
 )
 ```

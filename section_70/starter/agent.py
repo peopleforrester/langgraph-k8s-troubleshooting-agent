@@ -12,7 +12,7 @@ load_dotenv()
 # from langgraph.graph import StateGraph, END
 # from langgraph.graph.message import add_messages
 # from langgraph.checkpoint.memory import MemorySaver
-# from langchain_community.tools.tavily_search import TavilySearchResults
+# from langchain_tavily import TavilySearch
 # from langchain_openai import ChatOpenAI
 
 
@@ -42,7 +42,7 @@ pass  # TODO: Create checkpointer
 
 # Initialize tools (from previous sections)
 # TODO: Copy tool initialization from Section 60
-search_tool = None  # TODO: Initialize TavilySearchResults
+search_tool = None  # TODO: Initialize TavilySearch
 llm = None  # TODO: Initialize ChatOpenAI
 
 

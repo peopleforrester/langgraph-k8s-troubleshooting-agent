@@ -505,7 +505,7 @@ def external_call_node(state: AgentState) -> dict:
 ```python
 # Initialize tools with graceful failure
 try:
-    search_tool = TavilySearchResults(max_results=3)
+    search_tool = TavilySearch(max_results=3)
 except Exception:
     # Fallback for testing or missing API keys
     search_tool = None

@@ -16,28 +16,29 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
 ]
 dependencies = [
     "langgraph>=1.0.0,<2.0.0",
     "langgraph-cli[inmem]>=0.4.0",
-    "langchain>=0.2.0",
-    "langchain-core>=0.2.0",
-    "langchain-community>=0.2.0",
-    "langchain-openai>=0.1.0",
-    "tavily-python>=0.3.0",
+    "langchain>=1.0.0,<2.0.0",
+    "langchain-core>=1.0.0,<2.0.0",
+    "langchain-community>=0.4.0,<1.0.0",
+    "langchain-openai>=1.0.0,<2.0.0",
+    "langchain-tavily>=0.2.0,<1.0.0",
+    "tavily-python>=0.5.0,<1.0.0",
     "python-dotenv>=1.0.0",
-    "pydantic>=2.0.0",
+    "pydantic>=2.0.0,<3.0.0",
     "tiktoken>=0.5.0",
-    "langsmith>=0.4.0",
+    "langsmith>=0.7.0,<1.0.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=7.0.0",
+    "pytest>=8.0.0",
     "pytest-asyncio>=0.21.0",
-    "flake8>=6.0.0",
-    "mypy>=1.0.0",
-    "black>=23.0.0",
+    "ruff>=0.15.0",
+    "mypy>=1.10.0",
 ]
 observability = [
     "langsmith",

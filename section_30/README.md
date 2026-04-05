@@ -114,9 +114,9 @@ graph.add_conditional_edges(
 External tools extend your agent's capabilities:
 
 ```python
-from langchain_community.tools.tavily_search import TavilySearchResults
+from langchain_tavily import TavilySearch
 
-search_tool = TavilySearchResults(
+search_tool = TavilySearch(
     max_results=3,
     include_domains=["kubernetes.io", "cncf.io"]
 )
@@ -154,7 +154,7 @@ class AgentState(TypedDict):
 #### Step 2: Initialize Tools
 
 ```python
-search_tool = TavilySearchResults(
+search_tool = TavilySearch(
     max_results=3,
     search_depth="advanced",
     include_domains=["kubernetes.io", "cncf.io"]
@@ -577,7 +577,7 @@ Always handle tool failures gracefully:
 def search_k8s_docs(state: AgentState) -> dict:
     """Search with error handling."""
     try:
-        search_tool = TavilySearchResults(max_results=3)
+        search_tool = TavilySearch(max_results=3)
         results = search_tool.invoke(state["search_query"])
         return {"search_results": results}
 
